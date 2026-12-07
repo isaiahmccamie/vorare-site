@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vorare — Appetite Booster | Join the Waitlist</title>
-<meta name="description" content="Vorare Appetite Booster pairs botanical bitters with creatine monohydrate to support a healthy appetite. Launching early 2027 — join the waitlist.">
+<meta name="description" content="For days when eating feels like a chore. Vorare Appetite Booster pairs bitter botanicals with creatine monohydrate to support a healthy appetite. Launching early 2027.">
 <meta property="og:title" content="Vorare — Appetite Booster">
 <meta property="og:description" content="Botanical bitters + creatine to support a healthy appetite. Launching early 2027.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -96,6 +96,33 @@ header > div{flex-wrap:nowrap !important;padding:12px 16px !important}
 .trust-d{font-size:13px}
 .ft-top{grid-template-columns:1fr}
 }
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#732D33}
+.h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;line-height:1.1;color:#331428}
+.sec-head{display:flex;flex-direction:column;gap:10px;max-width:40rem}
+.hero-figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-figure img{width:min(460px,100%);height:auto;display:block}
+.hero-figure figcaption{font-size:12px;color:#331428;opacity:.75}
+.who-in{max-width:1160px;margin:0 auto;padding:80px 24px;display:flex;flex-direction:column;gap:32px}
+.who-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who-card{background:#FFFFFF;border:1px solid #E2DCEC;border-radius:18px;padding:24px;border-top:4px solid #BBA9DC}
+.who-t{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;color:#331428}
+.who-d{margin:0;font-size:15px;line-height:1.55;color:#4D3A47}
+.who-notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who-check,.who-care{border-radius:18px;padding:20px 22px;font-size:15px;line-height:1.55}
+.who-check{background:#FFFFFF;border:1px solid #E2DCEC;color:#331428}
+.who-care{background:#331428;color:#F6F3FA}
+.who-check p,.who-care p{margin:0}
+.who-nt{font-size:12px !important;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px !important}
+.who-check .who-nt{color:#732D33}.who-care .who-nt{color:#D8BE8E}
+.why-in{max-width:1160px;margin:0 auto;padding:88px 24px;display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+.why-text{display:flex;flex-direction:column;gap:16px}
+.why-text p:not(.eyebrow){margin:0;font-size:18px;line-height:1.65;color:#331428}
+.why-text .eyebrow{color:#331428}
+.why-pillars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.why-pillars li{background:rgba(246,243,250,.7);border:1px solid rgba(51,20,40,.12);border-radius:18px;padding:18px 20px;font-size:15px;line-height:1.5;color:#4D3A47}
+.why-pillars span{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;color:#331428;margin-bottom:2px}
+@media (max-width:900px){.who-grid{grid-template-columns:1fr}.who-notes{grid-template-columns:1fr}.why-in{grid-template-columns:1fr;gap:32px;padding:72px 24px}}
+@media (max-width:760px){.h2{font-size:34px}.who-in{padding:64px 24px}.hero-figure img{width:min(300px,80%)}}
 /* flip cards */
 .flip-hint{margin:-20px 0 0;font-size:14px;color:#4D3A47}
 .flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
@@ -196,7 +223,7 @@ footer{padding-bottom:80px}
 <a href="#top" class="brand" aria-label="Vorare home"><img src="/assets/vorare-mark.svg" alt="" width="44" height="44"><span>VORARE</span></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
 <a href="#inside" class="nav-link" style="text-decoration: none">What's inside</a>
-<a href="#how" class="nav-link" style="text-decoration: none">How to take it</a>
+<a href="#why" class="nav-link" style="text-decoration: none">Our story</a>
 <a href="#faq" class="nav-link" style="text-decoration: none">FAQ</a>
 <a href="#quiz" class="nav-quiz"><span class="lg">Take the&nbsp;quiz</span><span class="sm">Quiz</span></a>
 <a href="#waitlist" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 12px 20px; border-radius: 999px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center" class="nav-join">Join<span class="lg">&nbsp;the waitlist</span></a>
@@ -208,8 +235,8 @@ footer{padding-bottom:80px}
 <div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #331428">Launching early 2027</p>
-<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(42px, 6vw, 68px); line-height: 1.05; color: #331428">Forgot to eat again?</h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Vorare Appetite Booster pairs botanical bitters with creatine monohydrate to support a healthy appetite.*</p>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.05; color: #331428">For days when eating feels like a chore.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Too busy to remember lunch, or just not hungry? Vorare Appetite Booster pairs traditional bitter botanicals with creatine monohydrate, two capsules a day with a meal, to support a healthy appetite.*</p>
 <div class="hero-cta">
 <form class="wl-form wl-left" data-loc="hero" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
 <label for="hero-email" class="wl-sr">Email address</label>
@@ -220,19 +247,11 @@ footer{padding-bottom:80px}
 </form>
 <p class="wl-msg" role="status" aria-live="polite"></p>
 <p class="wl-legal">By joining, you agree to our <a href="/privacy.html">Privacy Policy</a>. No spam. Unsubscribe anytime.</p>
-<a href="#quiz" class="hero-quiz"><span class="lg">Not sure yet? </span>Take the 20-second quiz &rarr;</a>
+<a href="#quiz" class="hero-quiz"><span class="lg">Not sure yet?&nbsp;</span>Take the 20-second quiz &rarr;</a>
 </div>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center">
-<div aria-hidden="true" class="bottle-float" style="position: relative; width: 260px; height: 360px">
-<div style="position: absolute; left: 70px; top: 0; width: 120px; height: 58px; background: #F6F3FA; border-radius: 12px 12px 6px 6px; box-shadow: inset 0 -6px 0 #E2DCEC"></div>
-<div style="position: absolute; left: 0; top: 50px; width: 260px; height: 310px; background: #FFFFFF; border-radius: 40px; box-shadow: 0 30px 60px rgba(51,20,40,0.25)"></div>
-<div style="position: absolute; left: 0; top: 120px; width: 260px; height: 170px; background: #FFFFFF; border-top: 2px solid #B9955B; border-bottom: 2px solid #B9955B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
-<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 15px; letter-spacing: 0.4em; color: #6B5FA8">VORARE</span>
-<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 0.95; color: #331428; text-align: center">APPETITE<br>BOOSTER</span>
-<span style="font-size: 10px; letter-spacing: 0.12em; color: #331428">60 CAPSULES · DIETARY SUPPLEMENT</span>
-</div>
-</div>
+<figure class="hero-figure"><img class="bottle-float" src="/assets/vorare-bottle.svg" alt="Illustration of a Vorare Appetite Booster bottle" width="440" height="560"><figcaption>Illustration. Final packaging coming soon.</figcaption></figure>
 </div>
 </div>
 </section>
@@ -243,6 +262,24 @@ footer{padding-bottom:80px}
 <div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3v4 M12 17v4 M5 12H3 M21 12h-2 M7 7 5.5 5.5 M18.5 18.5 17 17 M4 20 20 4" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">No caffeine or stimulants</p><p class="trust-d">Nothing in the formula is a stimulant.</p></div></div>
 <div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 4a4 4 0 0 1 8 0v16a4 4 0 0 1-8 0z M8 12h8" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">Clear veggie capsules</p><p class="trust-d">Two capsules a day, taken with a meal.</p></div></div>
 <div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 5h14v15H5z M5 9h14 M9 3v4 M15 3v4" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">30-day supply</p><p class="trust-d">60 capsules in every bottle.</p></div></div>
+</div>
+</section>
+
+<section id="who" style="background: #F6F3FA">
+<div class="who-in">
+<div class="sec-head">
+<p class="eyebrow">Who it's for</p>
+<h2 class="h2">Made for real-life eating.</h2>
+</div>
+<div class="who-grid">
+<div class="who-card"><p class="who-t">Busy days crowd out meals</p><p class="who-d">Back-to-back schedules where lunch turns into a snack, or nothing at all.</p></div>
+<div class="who-card"><p class="who-t">Appetite that doesn't show up</p><p class="who-d">Times when food just isn't calling, even when you know you should eat.</p></div>
+<div class="who-card"><p class="who-t">Routines that need an anchor</p><p class="who-d">You want one simple daily habit, built around a real meal.</p></div>
+</div>
+<div class="who-notes">
+<div class="who-check"><p class="who-nt">Check first</p><p>Do not use if you're pregnant or nursing. Taking medication or have a medical condition? Talk to your healthcare practitioner before using Vorare.</p></div>
+<div class="who-care"><p class="who-nt">A note from us</p><p>Ongoing or unexplained loss of appetite can have many causes. If that sounds like you, please check in with a healthcare professional. Vorare is a dietary supplement, not a substitute for medical care.</p></div>
+</div>
 </div>
 </section>
 
@@ -349,6 +386,23 @@ footer{padding-bottom:80px}
 </div>
 </section>
 
+<section id="why" style="background: #BBA9DC">
+<div class="why-in">
+<div class="why-text">
+<p class="eyebrow">Why Vorare</p>
+<h2 class="h2">Named for appetite. Built on transparency.</h2>
+<p>Vorare comes from the Latin <em>vorare</em>, meaning &ldquo;to devour.&rdquo; It's the same root behind the word <em>voracious</em>.</p>
+<p>Vorare is for anyone who finds eating enough harder than it should be, whether life gets in the way or appetite just doesn't show up. The idea is simple: one easy daily habit, built around a real meal.</p>
+<p>Every ingredient and every milligram is printed on the label. No proprietary blends, no stimulants, no guesswork.</p>
+</div>
+<ul class="why-pillars">
+<li><span>Simple</span>Two capsules, once a day, with a meal.</li>
+<li><span>Transparent</span>Full amounts for all five active ingredients.</li>
+<li><span>Made for real life</span>For busy days and quiet appetites alike.</li>
+</ul>
+</div>
+</section>
+
 <section id="faq" style="background: #F6F3FA">
 <div style="max-width: 820px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -358,7 +412,7 @@ footer{padding-bottom:80px}
 <div class="faq">
 <details>
 <summary>Who is Vorare for?</summary>
-<p>Adults who want to support a healthy appetite, like people with busy days who forget to eat or anyone who wants a little help at mealtime.*</p>
+<p>Adults who want to support a healthy appetite, whether busy days crowd out meals or appetite is hard to find.* If your appetite loss is ongoing or unexplained, please talk to a healthcare professional.</p>
 </details>
 <details>
 <summary>How does it work?</summary>
@@ -404,7 +458,7 @@ footer{padding-bottom:80px}
 <div class="ft-in">
 <div class="ft-top">
 <div class="ft-brand"><img src="/assets/vorare-logo-badge.svg" alt="Vorare" width="96" height="96"><p>Vorare Appetite Booster. Botanical bitters and creatine, two capsules a day. Launching early 2027.</p></div>
-<nav class="ft-col" aria-label="Footer"><p class="ft-h">Explore</p><a href="#inside">What's inside</a><a href="#quiz">Take the quiz</a><a href="#reminders">Meal reminders</a><a href="#faq">FAQ</a><a href="#waitlist">Join the waitlist</a></nav>
+<nav class="ft-col" aria-label="Footer"><p class="ft-h">Explore</p><a href="#who">Who it's for</a><a href="#inside">What's inside</a><a href="#why">Why Vorare</a><a href="#quiz">Take the quiz</a><a href="#reminders">Meal reminders</a><a href="#faq">FAQ</a><a href="#waitlist">Join the waitlist</a></nav>
 <div class="ft-col"><p class="ft-h">Connect</p><a href="https://www.instagram.com/vorare_supply/">Instagram @vorare_supply</a><span>Vorare<br>1500 Chestnut St. Suite 2 #1656<br>Philadelphia, PA 19102</span></div>
 </div>
 <p class="ft-disc">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease. Do not use if pregnant or nursing. Consult your healthcare practitioner before use if you are taking medication or have a medical condition. Keep out of reach of children.</p>
@@ -551,9 +605,9 @@ footer{padding-bottom:80px}
   var box=document.getElementById('quiz-box');
   if(box){
     var Q=[
-      {q:'How often do busy days make you skip a meal?',a:[
-        ['All the time',2,'Vorare was built for exactly this. Two capsules with a meal, made to support a healthy appetite on your busiest days.*'],
-        ['Sometimes',1,'Vorare gives your meals a steady anchor, so a hectic day is less likely to throw off your routine.*'],
+      {q:'How often do you skip meals or just not feel hungry?',a:[
+        ['All the time',2,'Vorare was made for exactly this. Two capsules with a meal, to support a healthy appetite.*'],
+        ['Sometimes',1,'Vorare gives your meals a steady daily anchor, even when your appetite or schedule is unpredictable.*'],
         ['Rarely',0,'Vorare can simply be an easy addition to the good routine you already have.']]},
       {q:'What does your lunch usually look like?',a:[
         ["I forget until I'm starving",2,'Pair Vorare with our free meal reminders on this page so lunch stops sneaking past you.'],
@@ -607,7 +661,7 @@ footer{padding-bottom:80px}
   /* scroll reveal */
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if('IntersectionObserver' in window&&!reduce){
-    var els=document.querySelectorAll('#inside > div, #how > div, #reminders > div, #quiz > div, #faq > div, #waitlist > div');
+    var els=document.querySelectorAll('#who > div, #why > div, #inside > div, #how > div, #reminders > div, #quiz > div, #faq > div, #waitlist > div');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
     els.forEach(function(el){el.classList.add('reveal');io.observe(el);});
   }
