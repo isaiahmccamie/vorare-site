@@ -50,6 +50,22 @@ html{scroll-behavior:smooth}
 .wl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero-cta{display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:520px}
 .wl-left{justify-content:flex-start;max-width:520px}
+.ref-card{margin:14px 0 6px;padding:18px;border-radius:18px;background:#FFFFFF;border:1.5px solid #E2DCEC;text-align:left;color:#331428;max-width:520px}
+.ref-h{margin:0 0 10px;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600}
+.ref-link{display:flex;gap:8px}
+.ref-link input{flex:1;min-width:0;padding:11px 12px;border:1.5px solid #E2DCEC;border-radius:12px;font:500 14px Inter,system-ui,sans-serif;color:#331428;background:#F6F3FA}
+.ref-link button,.ref-btns a,.ref-btns button{border:0;border-radius:999px;padding:11px 18px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.ref-link button{background:#331428;color:#fff}
+.ref-btns{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.ref-btns a,.ref-btns button{background:#F6F3FA;color:#331428;border:1.5px solid #E2DCEC}
+.ref-tiers{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ref-tiers li{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.4}
+.ref-tiers b{min-width:78px;color:#6B5FA8}
+.ref-fine{margin:10px 0 0;font-size:12px;color:#4D3A47}
+.ref-welcome{display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:999px;background:#FFFFFF;border:1.5px solid #E2DCEC;font-size:14px;font-weight:600;color:#331428}
+.wl-rewards{list-style:none;padding:0;margin:18px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.wl-rewards li{padding:8px 14px;border-radius:999px;border:1.5px solid #D8BE8E;font-size:14px;color:#331428;background:rgba(255,255,255,.6)}
+.wl-rewards b{color:#6B5FA8}
 .wl-msg{margin:0;min-height:1.4em;font-size:16px;font-weight:600;color:#331428}
 .wl-legal{margin:0;font-size:13px;line-height:1.5;color:#331428}
 .wl-legal a{color:#331428;text-decoration:underline}
@@ -238,6 +254,7 @@ footer{padding-bottom:80px}
 <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.05; color: #331428">For days when eating feels like a chore.</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Too busy to remember lunch, or just not hungry? Vorare Appetite Booster pairs traditional bitter botanicals with creatine monohydrate, two capsules a day with a meal, to support a healthy appetite.*</p>
 <div class="hero-cta">
+<p id="ref-welcome" class="ref-welcome" hidden>&#10024; A friend invited you to the Vorare waitlist</p>
 <form class="wl-form wl-left" data-loc="hero" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
 <label for="hero-email" class="wl-sr">Email address</label>
 <input id="hero-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
@@ -441,7 +458,8 @@ footer{padding-bottom:80px}
 <section id="waitlist" style="background: #A199CB">
 <div style="max-width: 760px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #331428">Get on the list for launch day.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #331428">Waitlist members hear first when Vorare drops in early 2027.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #331428">Waitlist members hear first when Vorare drops in early 2027. Share your link after you join to unlock rewards.</p>
+<ul class="wl-rewards" aria-label="Referral rewards"><li><b>1 friend:</b> early access</li><li><b>3 friends:</b> 20% off</li><li><b>10 friends:</b> first bottle free</li></ul>
 <form class="wl-form" data-loc="bottom" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
 <label for="wl-email" class="wl-sr">Email address</label>
 <input id="wl-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
@@ -472,6 +490,34 @@ footer{padding-bottom:80px}
 <script>
 (function(){
   var RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var SITE='https://voraresupplements.com/';
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function refCode(email){
+    var h=2166136261>>>0,s=email.trim().toLowerCase();
+    for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+    var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',o='';
+    for(var j=0;j<6;j++){o+=a[h%a.length];h=Math.floor(h/a.length);if(j===2)h=(h^Math.imul(h,2654435761))>>>0;}
+    return o;
+  }
+  var inbound=(location.search.match(/[?&]ref=([A-Za-z0-9]{6})(?:&|$)/)||[])[1];
+  if(inbound){inbound=inbound.toUpperCase();store('vorare_ref',inbound);if(window.gtag)gtag('event','referral_visit',{ref:inbound});}
+  var referredBy=store('vorare_ref');
+  if(referredBy){var rb=document.getElementById('ref-welcome');if(rb)rb.hidden=false;}
+  function shareCard(code){
+    var link=SITE+'?ref='+code, msg='I just joined the Vorare waitlist. It\'s an appetite supplement launching early 2027. Join with my link: '+link;
+    var d=document.createElement('div');d.className='ref-card';
+    d.innerHTML='<p class="ref-h">Want rewards? Share your link.</p>'+
+      '<div class="ref-link"><input readonly aria-label="Your referral link" value="'+link+'"><button type="button" class="ref-copy">Copy</button></div>'+
+      '<div class="ref-btns">'+(navigator.share?'<button type="button" class="ref-share">Share</button>':'')+
+      '<a class="ref-sms" href="sms:?&body='+encodeURIComponent(msg)+'">Text a friend</a></div>'+
+      '<ul class="ref-tiers"><li><b>1 friend</b><span>Early access before public launch</span></li><li><b>3 friends</b><span>20% off your first order</span></li><li><b>10 friends</b><span>Your first bottle free</span></li></ul>'+
+      '<p class="ref-fine">Friends count when they join with your link. We\'ll email your reward at launch.</p>';
+    var inp=d.querySelector('input'),cp=d.querySelector('.ref-copy'),sh=d.querySelector('.ref-share');
+    cp.addEventListener('click',function(){inp.select();try{navigator.clipboard.writeText(link);}catch(e){document.execCommand('copy');}cp.textContent='Copied!';setTimeout(function(){cp.textContent='Copy';},1800);if(window.gtag)gtag('event','share',{method:'copy',content_type:'referral'});});
+    if(sh)sh.addEventListener('click',function(){navigator.share({title:'Vorare waitlist',text:msg.replace(link,''),url:link}).then(function(){if(window.gtag)gtag('event','share',{method:'native',content_type:'referral'});}).catch(function(){});});
+    d.querySelector('.ref-sms').addEventListener('click',function(){if(window.gtag)gtag('event','share',{method:'sms',content_type:'referral'});});
+    return d;
+  }
   function attach(f){
     if(!f||f.__wl)return;f.__wl=1;
     var m=f.nextElementSibling&&f.nextElementSibling.classList.contains('wl-msg')?f.nextElementSibling:null;
@@ -481,11 +527,14 @@ footer{padding-bottom:80px}
       var em=f.querySelector('input[type=email]'),b=f.querySelector('button');
       if(!RE.test(em.value.trim())){say('Please enter a valid email address.');em.focus();return;}
       b.disabled=true;say('Adding you to the list…');
-      fetch(f.action,{method:'POST',body:new FormData(f)})
+      var code=refCode(em.value),fd=new FormData(f);fd.append('fields[ref_code]',code);
+      if(referredBy&&referredBy!==code)fd.append('fields[referred_by]',referredBy);
+      fetch(f.action,{method:'POST',body:fd})
         .then(function(r){return r.json().catch(function(){return {success:r.ok};});})
         .then(function(d){
           if(d&&d.success){
-            f.style.display='none';say("You're on the list! We'll email you when Vorare launches.");
+            f.style.display='none';say("You're on the list! Check your inbox for a welcome email.");
+            var card=shareCard(code);(m||f).insertAdjacentElement('afterend',card);store('vorare_code',code);
             if(window.gtag)gtag('event','generate_lead',{method:'waitlist',location:f.getAttribute('data-loc')||''});
           } else {b.disabled=false;say('Something went wrong. Please try again.');}
         })
