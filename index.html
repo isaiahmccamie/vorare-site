@@ -32,6 +32,69 @@ html{scroll-behavior:smooth}
 .wl-form button:hover{background:#732D33}
 .wl-form button[disabled]{opacity:.6;cursor:wait}
 .wl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* flip cards */
+.flip-hint{margin:-20px 0 0;font-size:14px;color:#4D3A47}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.flip{all:unset;box-sizing:border-box;display:block;cursor:pointer;perspective:1000px;min-height:230px;border-radius:18px}
+.flip:focus-visible{outline:3px solid #6B5FA8;outline-offset:3px}
+.flip-inner{position:relative;display:grid;width:100%;height:100%;min-height:230px;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .flip-inner{transform:rotateY(180deg)}
+.flip-face{grid-area:1/1;box-sizing:border-box;padding:22px;border-radius:18px;display:flex;flex-direction:column;gap:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-front{background:#FFFFFF;border:1px solid #E2DCEC}
+.flip:hover .flip-front{border-color:#A199CB;box-shadow:0 10px 24px rgba(51,20,40,.08)}
+.flip-back{background:#6B5FA8;color:#FFFFFF;transform:rotateY(180deg)}
+.flip-amt{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;color:#6B5FA8}
+.flip-name{font-size:17px;font-weight:600}
+.flip-tag{font-size:15px;line-height:1.5;color:#4D3A47}
+.flip-fact{font-size:15px;line-height:1.55}
+.flip-more{margin-top:auto;font-size:13px;font-weight:600;letter-spacing:.04em;color:#B9955B}
+.flip-back .flip-more{color:#F6F3FA}
+/* meal tool */
+.tool-card{background:#FFFFFF;border:1px solid #E2DCEC;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(51,20,40,.06)}
+.tool-card fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.meal-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid #E2DCEC;border-radius:14px;background:#F6F3FA}
+.meal-check{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;cursor:pointer;min-height:32px}
+.meal-check input{width:20px;height:20px;accent-color:#6B5FA8}
+.meal-row input[type=time]{font:inherit;font-size:16px;color:#331428;border:1px solid #A199CB;border-radius:10px;padding:8px 10px;background:#FFFFFF;min-height:40px}
+.btn-dark{min-height:52px;border:0;border-radius:999px;background:#331428;color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;cursor:pointer;padding:0 28px}
+.btn-dark:hover{background:#732D33}
+.gcal{display:flex;flex-wrap:wrap;gap:8px}
+.gcal a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid #A199CB;border-radius:999px;padding:8px 14px;color:#331428}
+.gcal a:hover{background:#F6F3FA}
+.tool-msg{margin:0;min-height:1.4em;font-size:15px;font-weight:600;color:#6B5FA8}
+.tool-note{margin:0;font-size:13px;line-height:1.5;color:#4D3A47}
+/* quiz */
+.quiz-box{background:#F6F3FA;color:#331428;border-radius:22px;padding:28px;min-height:300px;display:flex;flex-direction:column;gap:18px}
+.q-progress{height:6px;background:#E2DCEC;border-radius:99px;overflow:hidden}
+.q-progress span{display:block;height:100%;background:#B9955B;transition:width .4s ease}
+.q-step{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#732D33;margin:0}
+.q-title{margin:0;font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:600;line-height:1.2}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opts button{text-align:left;font:inherit;font-size:16px;color:#331428;background:#FFFFFF;border:1px solid #E2DCEC;border-radius:14px;padding:14px 18px;cursor:pointer;min-height:52px;transition:border-color .2s,transform .2s}
+.q-opts button:hover,.q-opts button:focus-visible{border-color:#6B5FA8;transform:translateX(4px);outline:none}
+.q-result{display:flex;flex-direction:column;gap:14px;animation:pop .5s ease}
+.q-badge{align-self:flex-start;background:#A199CB;color:#331428;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.q-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.q-actions a.btn-dark{display:inline-flex;align-items:center;text-decoration:none;color:#FFFFFF}
+.q-link{font:inherit;font-size:15px;font-weight:600;background:none;border:0;color:#6B5FA8;cursor:pointer;text-decoration:underline;padding:8px}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+/* motion */
+.bottle-float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* sticky phone bar */
+.m-bar{display:none}
+@media (max-width:760px){
+.m-bar{display:flex;font-family:Inter,system-ui,sans-serif;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;align-items:center;justify-content:space-between;gap:12px;background:#331428;color:#F6F3FA;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 12px 30px rgba(51,20,40,.35);font-size:14px;transform:translateY(140%);transition:transform .35s ease}
+.m-bar.show{transform:none}
+.m-bar a{background:#A199CB;color:#331428;text-decoration:none;font-weight:600;border-radius:999px;padding:12px 16px;white-space:nowrap}
+footer{padding-bottom:80px}
+}
+@media (prefers-reduced-motion:reduce){
+.bottle-float{animation:none}.reveal{opacity:1;transform:none;transition:none}.flip-inner{transition:none}
+.flip[aria-pressed=true] .flip-inner{transform:none}.flip[aria-pressed=true] .flip-front{visibility:hidden}.flip-back{transform:none;visibility:hidden}.flip[aria-pressed=true] .flip-back{visibility:visible}
+}
 .faq details p{margin:0 0 20px;font-size:16px;line-height:1.6;color:#4D3A47}
 </style>
 </head>
@@ -62,7 +125,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center">
-<div aria-hidden="true" style="position: relative; width: 260px; height: 360px">
+<div aria-hidden="true" class="bottle-float" style="position: relative; width: 260px; height: 360px">
 <div style="position: absolute; left: 70px; top: 0; width: 120px; height: 58px; background: #F6F3FA; border-radius: 12px 12px 6px 6px; box-shadow: inset 0 -6px 0 #E2DCEC"></div>
 <div style="position: absolute; left: 0; top: 50px; width: 260px; height: 310px; background: #FFFFFF; border-radius: 40px; box-shadow: 0 30px 60px rgba(51,20,40,0.25)"></div>
 <div style="position: absolute; left: 0; top: 120px; width: 260px; height: 170px; background: #FFFFFF; border-top: 2px solid #B9955B; border-bottom: 2px solid #B9955B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
@@ -81,38 +144,38 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #732D33">What's inside</p>
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1">Five active ingredients. Two capsules a day.</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-
-<div style="background: #FFFFFF; border: 1px solid #E2DCEC; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; color: #6B5FA8">500 mg</span>
-<span style="font-size: 17px; font-weight: 600">Creatine Monohydrate</span>
-<span style="font-size: 15px; line-height: 1.5; color: #4D3A47">One of the most widely studied supplements.</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #E2DCEC; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; color: #6B5FA8">225 mg</span>
-<span style="font-size: 17px; font-weight: 600">Ginger Extract (4:1)</span>
-<span style="font-size: 15px; line-height: 1.5; color: #4D3A47">A warming root used with meals for centuries.</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #E2DCEC; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; color: #6B5FA8">175 mg</span>
-<span style="font-size: 17px; font-weight: 600">Blessed Thistle</span>
-<span style="font-size: 15px; line-height: 1.5; color: #4D3A47">A traditional bitter herb.</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #E2DCEC; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; color: #6B5FA8">125 mg</span>
-<span style="font-size: 17px; font-weight: 600">Gentian Root Extract (4:1)</span>
-<span style="font-size: 15px; line-height: 1.5; color: #4D3A47">The classic bitter behind aperitifs.</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #E2DCEC; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; color: #6B5FA8">7 mg</span>
-<span style="font-size: 17px; font-weight: 600">Black Pepper Extract (4:1)</span>
-<span style="font-size: 15px; line-height: 1.5; color: #4D3A47">A small amount of a familiar spice.</span>
-</div>
-
+<p class="flip-hint">Tap a card to learn more.</p>
+<div class="flip-grid">
+<button type="button" class="flip" aria-pressed="false" aria-label="Creatine Monohydrate: show details">
+<span class="flip-inner">
+<span class="flip-face flip-front"><span class="flip-amt">500 mg</span><span class="flip-name">Creatine Monohydrate</span><span class="flip-tag">One of the most widely studied supplements.</span><span class="flip-more">Tap to flip +</span></span>
+<span class="flip-face flip-back"><span class="flip-name">Creatine Monohydrate</span><span class="flip-fact">Your body makes creatine on its own, and it's found in foods like meat and fish. Vorare uses the monohydrate form, the most researched kind.</span><span class="flip-more">Tap to flip back</span></span>
+</span>
+</button>
+<button type="button" class="flip" aria-pressed="false" aria-label="Ginger Extract (4:1): show details">
+<span class="flip-inner">
+<span class="flip-face flip-front"><span class="flip-amt">225 mg</span><span class="flip-name">Ginger Extract (4:1)</span><span class="flip-tag">A warming root used with meals for centuries.</span><span class="flip-more">Tap to flip +</span></span>
+<span class="flip-face flip-back"><span class="flip-name">Ginger Extract (4:1)</span><span class="flip-fact">Zingiber officinale. A root from tropical Asia that cooks have used for thousands of years. "4:1" means four parts root are concentrated into one.</span><span class="flip-more">Tap to flip back</span></span>
+</span>
+</button>
+<button type="button" class="flip" aria-pressed="false" aria-label="Blessed Thistle: show details">
+<span class="flip-inner">
+<span class="flip-face flip-front"><span class="flip-amt">175 mg</span><span class="flip-name">Blessed Thistle</span><span class="flip-tag">A traditional bitter herb.</span><span class="flip-more">Tap to flip +</span></span>
+<span class="flip-face flip-back"><span class="flip-name">Blessed Thistle</span><span class="flip-fact">Cnicus benedictus. A spiny Mediterranean plant once grown in medieval monastery gardens, which is how it got the name "blessed."</span><span class="flip-more">Tap to flip back</span></span>
+</span>
+</button>
+<button type="button" class="flip" aria-pressed="false" aria-label="Gentian Root Extract (4:1): show details">
+<span class="flip-inner">
+<span class="flip-face flip-front"><span class="flip-amt">125 mg</span><span class="flip-name">Gentian Root Extract (4:1)</span><span class="flip-tag">The classic bitter behind aperitifs.</span><span class="flip-more">Tap to flip +</span></span>
+<span class="flip-face flip-back"><span class="flip-name">Gentian Root Extract (4:1)</span><span class="flip-fact">Gentiana lutea. A yellow-flowered plant from the mountains of Europe, and one of the bitterest plants known. Its root is a key ingredient in classic bitters.</span><span class="flip-more">Tap to flip back</span></span>
+</span>
+</button>
+<button type="button" class="flip" aria-pressed="false" aria-label="Black Pepper Extract (4:1): show details">
+<span class="flip-inner">
+<span class="flip-face flip-front"><span class="flip-amt">7 mg</span><span class="flip-name">Black Pepper Extract (4:1)</span><span class="flip-tag">A small amount of a familiar spice.</span><span class="flip-more">Tap to flip +</span></span>
+<span class="flip-face flip-back"><span class="flip-name">Black Pepper Extract (4:1)</span><span class="flip-fact">Piper nigrum. Native to India's Malabar Coast, pepper was once so valuable it was traded almost like money.</span><span class="flip-more">Tap to flip back</span></span>
+</span>
+</button>
 </div>
 <p style="margin: 0; font-size: 14px; color: #4D3A47">Amounts per 2-capsule serving. Other ingredients: rice flour, cellulose (capsule), magnesium stearate.</p>
 </div>
@@ -131,6 +194,39 @@ html{scroll-behavior:smooth}
 <div style="border: 1px solid #B9955B; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #D8BE8E">5</span><span style="font-size: 15px; color: #E2DCEC">active ingredients</span></div>
 <div style="border: 1px solid #B9955B; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #D8BE8E">Veggie</span><span style="font-size: 15px; color: #E2DCEC">clear capsules</span></div>
 </div>
+</div>
+</section>
+
+<section id="reminders" style="background: #F6F3FA">
+<div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #732D33">Free tool</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1">Never forget lunch again.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4D3A47">Pick your meals and times, and we'll put a daily reminder on your phone's calendar. It's free, and you don't need to sign up.</p>
+</div>
+<form id="meal-tool" class="tool-card" style="flex: 1 1 400px; min-width: 0" onsubmit="return false">
+<fieldset>
+<legend class="wl-sr">Meals to remind you about</legend>
+<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Breakfast" checked> Breakfast</label><input type="time" value="08:00" aria-label="Breakfast time"></div>
+<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Lunch" checked> Lunch</label><input type="time" value="12:30" aria-label="Lunch time"></div>
+<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Dinner" checked> Dinner</label><input type="time" value="18:30" aria-label="Dinner time"></div>
+</fieldset>
+<button type="button" id="ics-btn" class="btn-dark">Add to my calendar</button>
+<div id="gcal-links" class="gcal"></div>
+<p id="tool-msg" role="status" aria-live="polite" class="tool-msg"></p>
+<p class="tool-note">iPhone and Outlook: "Add to my calendar" downloads a file that opens in your calendar. Google Calendar: use the links above.</p>
+</form>
+</div>
+</section>
+
+<section id="quiz" style="background: #331428; color: #F6F3FA">
+<div style="max-width: 760px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; text-align: center">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #D8BE8E">Quick quiz</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #FFFFFF">Is Vorare for you?</h2>
+<p style="margin: 0; font-size: 17px; color: #E2DCEC">Four questions. About 20 seconds.</p>
+</div>
+<div id="quiz-box" class="quiz-box" aria-live="polite"></div>
 </div>
 </section>
 
@@ -197,6 +293,8 @@ html{scroll-behavior:smooth}
 </footer>
 
 </div>
+<div id="m-bar" class="m-bar" aria-hidden="true"><span>Launching early 2027</span><a href="#waitlist" tabindex="-1">Join the waitlist</a></div>
+
 <script>
 (function(){
   var f=document.getElementById('waitlist-form'),m=document.getElementById('wl-msg');
@@ -215,6 +313,132 @@ html{scroll-behavior:smooth}
       })
       .catch(function(){b.disabled=false;m.textContent='Something went wrong. Please try again.';});
   });
+})();
+</script>
+<script>
+(function(){
+  function track(name,params){if(window.gtag)gtag('event',name,params||{});}
+
+  /* flip cards */
+  document.querySelectorAll('.flip').forEach(function(card){
+    card.addEventListener('click',function(){
+      var on=card.getAttribute('aria-pressed')!=='true';
+      card.setAttribute('aria-pressed',on?'true':'false');
+      if(on)track('ingredient_flip',{ingredient:card.querySelector('.flip-front .flip-name').textContent});
+    });
+  });
+
+  /* meal reminder tool */
+  var tool=document.getElementById('meal-tool');
+  if(tool){
+    var rows=[].slice.call(tool.querySelectorAll('.meal-row')),
+        gbox=document.getElementById('gcal-links'),
+        msg=document.getElementById('tool-msg');
+    function pad(n){return (n<10?'0':'')+n;}
+    function chosen(){
+      return rows.map(function(r){
+        var c=r.querySelector('input[type=checkbox]'),t=r.querySelector('input[type=time]').value||'12:00';
+        return c.checked?{meal:c.value,h:+t.split(':')[0],m:+t.split(':')[1]}:null;
+      }).filter(Boolean);
+    }
+    function stamp(d,h,m){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(h)+pad(m)+'00';}
+    function renderG(){
+      var today=new Date();
+      gbox.innerHTML='';
+      chosen().forEach(function(x){
+        var end=new Date(2000,0,1,x.h,x.m+15);
+        var url='https://calendar.google.com/calendar/render?action=TEMPLATE'+
+          '&text='+encodeURIComponent('Time to eat: '+x.meal.toLowerCase())+
+          '&dates='+stamp(today,x.h,x.m)+'/'+stamp(today,end.getHours(),end.getMinutes())+
+          '&details='+encodeURIComponent('Your daily '+x.meal.toLowerCase()+' reminder from Vorare. voraresupplements.com')+
+          '&recur='+encodeURIComponent('RRULE:FREQ=DAILY');
+        var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
+        a.textContent='+ '+x.meal+' in Google Calendar';
+        a.addEventListener('click',function(){track('meal_reminder_add',{method:'google',meal:x.meal});});
+        gbox.appendChild(a);
+      });
+    }
+    rows.forEach(function(r){r.addEventListener('input',renderG);r.addEventListener('change',renderG);});
+    renderG();
+    document.getElementById('ics-btn').addEventListener('click',function(){
+      var list=chosen();
+      if(!list.length){msg.textContent='Pick at least one meal first.';return;}
+      var now=new Date(),dt=now.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+      var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vorare//Meal Reminders//EN','CALSCALE:GREGORIAN'];
+      list.forEach(function(x,i){
+        var end=new Date(2000,0,1,x.h,x.m+15);
+        L.push('BEGIN:VEVENT','UID:vorare-'+x.meal.toLowerCase()+'-'+now.getTime()+'-'+i+'@voraresupplements.com',
+          'DTSTAMP:'+dt,'DTSTART:'+stamp(now,x.h,x.m),'DTEND:'+stamp(now,end.getHours(),end.getMinutes()),
+          'RRULE:FREQ=DAILY','SUMMARY:Time to eat: '+x.meal.toLowerCase(),
+          'DESCRIPTION:Your daily '+x.meal.toLowerCase()+' reminder from Vorare. voraresupplements.com',
+          'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Time to eat: '+x.meal.toLowerCase(),'TRIGGER:PT0M','END:VALARM','END:VEVENT');
+      });
+      L.push('END:VCALENDAR');
+      var blob=new Blob([L.join('\r\n')],{type:'text/calendar'}),a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download='vorare-meal-reminders.ics';document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+      msg.textContent='Done! Open the file to add '+list.length+' daily reminder'+(list.length>1?'s':'')+' to your calendar.';
+      track('meal_reminder_add',{method:'ics',meals:list.length});
+    });
+  }
+
+  /* quiz */
+  var box=document.getElementById('quiz-box');
+  if(box){
+    var Q=[
+      {q:'How often do busy days make you skip a meal?',a:[['All the time',2],['Sometimes',1],['Rarely',0]]},
+      {q:'What does your lunch usually look like?',a:[["I forget until I'm starving",2],["Whatever's fastest",1],['A real meal most days',0]]},
+      {q:'What would help most at mealtime?',a:[['A reminder to actually eat',2],['Something easy to add to my routine',1],["I'm just curious",0]]},
+      {q:'How do you feel about a daily capsule?',a:[['I already take supplements',2],["I'm open to it",1],['Not sure yet',0]]}
+    ];
+    var R=[
+      {min:6,badge:'The busy skipper',title:'Vorare was made for days like yours.',text:"Your schedule runs fast and meals slip. Vorare is two capsules with a meal, made to fit into routines exactly like yours.*"},
+      {min:3,badge:'The on-the-go eater',title:'Vorare could fit right into your routine.',text:"You eat on the run more often than you'd like. Two capsules a day with a meal is easy to stick to.*"},
+      {min:0,badge:'The curious one',title:"You've got a good rhythm. Stay in the loop.",text:"Meals mostly happen for you, but if your days get busier, Vorare will be here. Join the waitlist to hear when it launches."}
+    ];
+    var i=0,score=0;
+    function render(){
+      if(i<Q.length){
+        var q=Q[i];
+        box.innerHTML='<div class="q-progress"><span style="width:'+(i/Q.length*100)+'%"></span></div>'+
+          '<p class="q-step">Question '+(i+1)+' of '+Q.length+'</p><h3 class="q-title">'+q.q+'</h3><div class="q-opts"></div>';
+        var o=box.querySelector('.q-opts');
+        q.a.forEach(function(ans){
+          var b=document.createElement('button');b.type='button';b.textContent=ans[0];
+          b.addEventListener('click',function(){score+=ans[1];i++;render();});
+          o.appendChild(b);
+        });
+        if(i===0)track('quiz_start');
+      } else {
+        var r=R.filter(function(x){return score>=x.min;})[0];
+        box.innerHTML='<div class="q-progress"><span style="width:100%"></span></div><div class="q-result">'+
+          '<span class="q-badge">'+r.badge+'</span><h3 class="q-title">'+r.title+'</h3><p style="margin:0;font-size:16px;line-height:1.6;color:#4D3A47">'+r.text+'</p>'+
+          '<div class="q-actions"><a href="#waitlist" class="btn-dark">Join the waitlist</a><a href="#reminders" class="q-link">Set meal reminders</a><button type="button" class="q-link" id="q-again">Retake quiz</button></div></div>';
+        document.getElementById('q-again').addEventListener('click',function(){i=0;score=0;render();});
+        track('quiz_complete',{result:r.badge});
+      }
+    }
+    render();
+  }
+
+  /* scroll reveal */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window&&!reduce){
+    var els=document.querySelectorAll('#inside > div, #how > div, #reminders > div, #quiz > div, #faq > div, #waitlist > div');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
+    els.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+  }
+
+  /* sticky phone bar */
+  var bar=document.getElementById('m-bar'),hero=document.getElementById('top'),wl=document.getElementById('waitlist');
+  if(bar&&hero&&wl){
+    function upd(){
+      var h=hero.getBoundingClientRect().bottom<0,w=wl.getBoundingClientRect();
+      var inWl=w.top<window.innerHeight&&w.bottom>0;
+      bar.classList.toggle('show',h&&!inWl);
+    }
+    window.addEventListener('scroll',upd,{passive:true});upd();
+  }
 })();
 </script>
 </body>
