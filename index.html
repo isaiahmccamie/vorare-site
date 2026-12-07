@@ -55,13 +55,22 @@ html{scroll-behavior:smooth}
 .meal-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid #E2DCEC;border-radius:14px;background:#F6F3FA}
 .meal-check{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;cursor:pointer;min-height:32px}
 .meal-check input{width:20px;height:20px;accent-color:#6B5FA8}
-.meal-row input[type=time]{font:inherit;font-size:16px;color:#331428;border:1px solid #A199CB;border-radius:10px;padding:8px 10px;background:#FFFFFF;min-height:40px}
 .btn-dark{min-height:52px;border:0;border-radius:999px;background:#331428;color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;cursor:pointer;padding:0 28px}
 .btn-dark:hover{background:#732D33}
 .gcal{display:flex;flex-wrap:wrap;gap:8px}
 .gcal a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid #A199CB;border-radius:999px;padding:8px 14px;color:#331428}
 .gcal a:hover{background:#F6F3FA}
 .tool-msg{margin:0;min-height:1.4em;font-size:15px;font-weight:600;color:#6B5FA8}
+.tool-step{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#732D33}
+.tool-hint{margin:-6px 0 0;font-size:14px;color:#6B5FA8;font-weight:500}
+.time-pill{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:2px;cursor:pointer}
+.time-pill input[type=time]{font:inherit;font-size:18px;font-weight:600;color:#331428;border:2px solid #6B5FA8;border-radius:12px;padding:8px 12px;background:#FFFFFF;min-height:44px;cursor:pointer}
+.time-pill input[type=time]:focus{outline:3px solid #A199CB;outline-offset:2px}
+.time-edit{font-size:12px;font-weight:600;color:#6B5FA8}
+.cal-opt{display:flex;flex-direction:column;gap:8px}
+.cal-opt[hidden],.inapp-tip[hidden]{display:none}
+.cal-switch{align-self:flex-start;text-align:left;font-size:14px;padding:4px 0}
+.inapp-tip{background:#FFF7E6;border:1px solid #D8BE8E;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;color:#331428}
 .tool-note{margin:0;font-size:13px;line-height:1.5;color:#4D3A47}
 /* quiz */
 .quiz-box{background:#F6F3FA;color:#331428;border-radius:22px;padding:28px;min-height:300px;display:flex;flex-direction:column;gap:18px}
@@ -205,16 +214,28 @@ footer{padding-bottom:80px}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4D3A47">Pick your meals and times, and we'll put a daily reminder on your phone's calendar. It's free, and you don't need to sign up.</p>
 </div>
 <form id="meal-tool" class="tool-card" style="flex: 1 1 400px; min-width: 0" onsubmit="return false">
+<div id="inapp-tip" class="inapp-tip" hidden>
+<strong>Opened from Instagram?</strong> Calendar buttons can be blocked in Instagram's built-in browser. Tap <b>&#8943;</b> at the top right, then <b>Open in external browser</b>, and come back to this section.
+</div>
+<p class="tool-step">1. Pick your meals and set your times</p>
 <fieldset>
 <legend class="wl-sr">Meals to remind you about</legend>
-<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Breakfast" checked> Breakfast</label><input type="time" value="08:00" aria-label="Breakfast time"></div>
-<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Lunch" checked> Lunch</label><input type="time" value="12:30" aria-label="Lunch time"></div>
-<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Dinner" checked> Dinner</label><input type="time" value="18:30" aria-label="Dinner time"></div>
+<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Breakfast" checked> Breakfast</label><label class="time-pill"><span class="wl-sr">Breakfast time</span><input type="time" value="08:00"><span class="time-edit" aria-hidden="true">&#9998; Change</span></label></div>
+<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Lunch" checked> Lunch</label><label class="time-pill"><span class="wl-sr">Lunch time</span><input type="time" value="12:30"><span class="time-edit" aria-hidden="true">&#9998; Change</span></label></div>
+<div class="meal-row"><label class="meal-check"><input type="checkbox" name="meal" value="Dinner" checked> Dinner</label><label class="time-pill"><span class="wl-sr">Dinner time</span><input type="time" value="18:30"><span class="time-edit" aria-hidden="true">&#9998; Change</span></label></div>
 </fieldset>
-<button type="button" id="ics-btn" class="btn-dark">Add to my calendar</button>
-<div id="gcal-links" class="gcal"></div>
+<p class="tool-hint">Tap any time to change it, down to the minute (like 8:42).</p>
+<p class="tool-step">2. Add them to your calendar</p>
+<div id="cal-ics" class="cal-opt" hidden>
+<button type="button" id="ics-btn" class="btn-dark">Add to my iPhone Calendar</button>
+<p class="tool-note" id="ics-note">One tap. Your phone will ask to add all your reminders at once.</p>
+</div>
+<div id="cal-google" class="cal-opt" hidden>
+<button type="button" id="g-btn" class="btn-dark">Add to Google Calendar</button>
+<p class="tool-note" id="g-note">Google adds one reminder at a time. Tap Save in Google Calendar, then come back for the next one.</p>
+</div>
 <p id="tool-msg" role="status" aria-live="polite" class="tool-msg"></p>
-<p class="tool-note">iPhone and Outlook: "Add to my calendar" downloads a file that opens in your calendar. Google Calendar: use the links above.</p>
+<button type="button" id="cal-switch" class="q-link cal-switch">Use a different calendar</button>
 </form>
 </div>
 </section>
@@ -331,10 +352,27 @@ footer{padding-bottom:80px}
   /* meal reminder tool */
   var tool=document.getElementById('meal-tool');
   if(tool){
+    var ua=navigator.userAgent||'';
+    var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var isAndroid=/Android/i.test(ua);
+    var inApp=/Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance|Snapchat/i.test(ua);
     var rows=[].slice.call(tool.querySelectorAll('.meal-row')),
-        gbox=document.getElementById('gcal-links'),
-        msg=document.getElementById('tool-msg');
+        msg=document.getElementById('tool-msg'),
+        boxI=document.getElementById('cal-ics'),boxG=document.getElementById('cal-google'),
+        icsBtn=document.getElementById('ics-btn'),gBtn=document.getElementById('g-btn'),
+        sw=document.getElementById('cal-switch');
+    if(inApp)document.getElementById('inapp-tip').hidden=false;
+    // default option by device
+    var mode=isAndroid?'google':'ics';
+    function show(){
+      boxI.hidden=mode!=='ics';boxG.hidden=mode!=='google';
+      sw.textContent=mode==='ics'?'Use Google Calendar instead':(isIOS?'Use iPhone Calendar instead':'Use Apple or Outlook calendar instead');
+      if(!isIOS){icsBtn.textContent='Add to my calendar';document.getElementById('ics-note').textContent='Downloads one calendar file with all your reminders. Open it to add them to Apple Calendar or Outlook.';}
+      msg.textContent='';gStep=0;updG();
+    }
+    sw.addEventListener('click',function(){mode=mode==='ics'?'google':'ics';show();});
     function pad(n){return (n<10?'0':'')+n;}
+    function fmt(h,m){var ap=h<12?'AM':'PM',hh=h%12||12;return hh+':'+pad(m)+' '+ap;}
     function chosen(){
       return rows.map(function(r){
         var c=r.querySelector('input[type=checkbox]'),t=r.querySelector('input[type=time]').value||'12:00';
@@ -342,29 +380,44 @@ footer{padding-bottom:80px}
       }).filter(Boolean);
     }
     function stamp(d,h,m){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(h)+pad(m)+'00';}
-    function renderG(){
-      var today=new Date();
-      gbox.innerHTML='';
-      chosen().forEach(function(x){
-        var end=new Date(2000,0,1,x.h,x.m+15);
-        var url='https://calendar.google.com/calendar/render?action=TEMPLATE'+
-          '&text='+encodeURIComponent('Time to eat: '+x.meal.toLowerCase())+
-          '&dates='+stamp(today,x.h,x.m)+'/'+stamp(today,end.getHours(),end.getMinutes())+
-          '&details='+encodeURIComponent('Your daily '+x.meal.toLowerCase()+' reminder from Vorare. voraresupplements.com')+
-          '&recur='+encodeURIComponent('RRULE:FREQ=DAILY');
-        var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
-        a.textContent='+ '+x.meal+' in Google Calendar';
-        a.addEventListener('click',function(){track('meal_reminder_add',{method:'google',meal:x.meal});});
-        gbox.appendChild(a);
-      });
+    function gUrl(x){
+      var today=new Date(),end=new Date(2000,0,1,x.h,x.m+15);
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE'+
+        '&text='+encodeURIComponent('Time to eat: '+x.meal.toLowerCase())+
+        '&dates='+stamp(today,x.h,x.m)+'/'+stamp(today,end.getHours(),end.getMinutes())+
+        '&details='+encodeURIComponent('Your daily '+x.meal.toLowerCase()+' reminder from Vorare. voraresupplements.com')+
+        '&recur='+encodeURIComponent('RRULE:FREQ=DAILY');
     }
-    rows.forEach(function(r){r.addEventListener('input',renderG);r.addEventListener('change',renderG);});
-    renderG();
-    document.getElementById('ics-btn').addEventListener('click',function(){
+    // Google: step through meals one tap at a time
+    var gStep=0;
+    function updG(){
+      var list=chosen();
+      if(!list.length){gBtn.textContent='Pick at least one meal';gBtn.disabled=true;return;}
+      gBtn.disabled=false;
+      if(gStep>=list.length){gBtn.textContent='All set! Start over';return;}
+      var x=list[gStep];
+      gBtn.textContent=(list.length>1?'Add '+x.meal.toLowerCase()+' ('+(gStep+1)+' of '+list.length+')':'Add '+x.meal.toLowerCase()+' to Google Calendar')+' →';
+      if(gStep===0)gBtn.textContent='Add to Google Calendar →';
+    }
+    gBtn.addEventListener('click',function(){
+      var list=chosen();
+      if(gStep>=list.length){gStep=0;msg.textContent='';updG();return;}
+      var x=list[gStep];
+      window.open(gUrl(x),'_blank','noopener');
+      track('meal_reminder_add',{method:'google',meal:x.meal});
+      gStep++;
+      msg.textContent=gStep<list.length?'✓ '+x.meal+' opened. Tap Save in Google Calendar, then come back and tap the button for '+list[gStep].meal.toLowerCase()+'.':'✓ '+x.meal+' opened. Tap Save in Google Calendar and you’re all set!';
+      if(gStep<list.length)gBtn.textContent='Next: add '+list[gStep].meal.toLowerCase()+' ('+(gStep+1)+' of '+list.length+') →';
+      else gBtn.textContent='All set! Start over';
+    });
+    rows.forEach(function(r){
+      ['input','change'].forEach(function(ev){r.addEventListener(ev,function(){gStep=0;msg.textContent='';updG();});});
+    });
+    icsBtn.addEventListener('click',function(){
       var list=chosen();
       if(!list.length){msg.textContent='Pick at least one meal first.';return;}
       var now=new Date(),dt=now.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-      var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vorare//Meal Reminders//EN','CALSCALE:GREGORIAN'];
+      var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vorare//Meal Reminders//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:Vorare meal reminders'];
       list.forEach(function(x,i){
         var end=new Date(2000,0,1,x.h,x.m+15);
         L.push('BEGIN:VEVENT','UID:vorare-'+x.meal.toLowerCase()+'-'+now.getTime()+'-'+i+'@voraresupplements.com',
@@ -376,10 +429,12 @@ footer{padding-bottom:80px}
       L.push('END:VCALENDAR');
       var blob=new Blob([L.join('\r\n')],{type:'text/calendar'}),a=document.createElement('a');
       a.href=URL.createObjectURL(blob);a.download='vorare-meal-reminders.ics';document.body.appendChild(a);a.click();
-      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
-      msg.textContent='Done! Open the file to add '+list.length+' daily reminder'+(list.length>1?'s':'')+' to your calendar.';
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+      var times=list.map(function(x){return x.meal.toLowerCase()+' at '+fmt(x.h,x.m);}).join(', ');
+      msg.textContent=(isIOS?'✓ Tap "Add All" on the screen that pops up to save: ':'✓ Open the downloaded file to save: ')+times+'.';
       track('meal_reminder_add',{method:'ics',meals:list.length});
     });
+    show();
   }
 
   /* quiz */
@@ -430,12 +485,13 @@ footer{padding-bottom:80px}
   }
 
   /* sticky phone bar */
-  var bar=document.getElementById('m-bar'),hero=document.getElementById('top'),wl=document.getElementById('waitlist');
+  var bar=document.getElementById('m-bar'),hero=document.getElementById('top'),wl=document.getElementById('waitlist'),mt=document.getElementById('meal-tool');
   if(bar&&hero&&wl){
     function upd(){
       var h=hero.getBoundingClientRect().bottom<0,w=wl.getBoundingClientRect();
       var inWl=w.top<window.innerHeight&&w.bottom>0;
-      bar.classList.toggle('show',h&&!inWl);
+      var t=mt?mt.getBoundingClientRect():null,inTool=t&&t.top<window.innerHeight&&t.bottom>0;
+      bar.classList.toggle('show',h&&!inWl&&!inTool);
     }
     window.addEventListener('scroll',upd,{passive:true});upd();
   }
