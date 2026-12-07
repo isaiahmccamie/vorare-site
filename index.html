@@ -48,6 +48,54 @@ html{scroll-behavior:smooth}
 .wl-form button:hover{background:#732D33}
 .wl-form button[disabled]{opacity:.6;cursor:wait}
 .wl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero-cta{display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:520px}
+.wl-left{justify-content:flex-start;max-width:520px}
+.wl-msg{margin:0;min-height:1.4em;font-size:16px;font-weight:600;color:#331428}
+.wl-legal{margin:0;font-size:13px;line-height:1.5;color:#331428}
+.wl-legal a{color:#331428;text-decoration:underline}
+.hero-cta .hero-quiz{margin-top:6px}
+.trust{background:#FFFFFF;border-bottom:1px solid #E2DCEC}
+.trust-in{max-width:1160px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.trust-item{display:flex;gap:12px;align-items:flex-start}
+.trust-item svg{flex:none;margin-top:2px}
+.trust-t{margin:0;font-size:15px;font-weight:600;color:#331428}
+.trust-d{margin:2px 0 0;font-size:14px;line-height:1.45;color:#4D3A47}
+.steps{list-style:none;margin:0;padding:0;flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.steps li{display:flex;gap:16px;align-items:flex-start;border:1px solid #B9955B;border-radius:18px;padding:18px 20px}
+.step-n{flex:none;width:40px;height:40px;border-radius:50%;background:#D8BE8E;color:#331428;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step-t{margin:0;font-size:17px;font-weight:600;color:#FFFFFF}
+.step-d{margin:2px 0 0;font-size:15px;line-height:1.5;color:#E2DCEC}
+.site-footer{background:#F6F3FA;border-top:1px solid #E2DCEC}
+.ft-in{max-width:1160px;margin:0 auto;padding:48px 24px 32px;display:flex;flex-direction:column;gap:24px}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:32px}
+.ft-brand{display:flex;flex-direction:column;gap:12px}
+.ft-brand img{display:block}
+.ft-brand p{margin:0;font-size:14px;line-height:1.55;color:#4D3A47;max-width:22rem}
+.ft-col{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ft-col a{text-decoration:none;color:#331428}
+.ft-col a:hover{text-decoration:underline}
+.ft-col span{font-size:14px;line-height:1.55;color:#4D3A47}
+.ft-h{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#732D33}
+.ft-disc{margin:0;font-size:13px;line-height:1.6;color:#4D3A47}
+.ft-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid #E2DCEC;font-size:13px;color:#4D3A47}
+.ft-bottom a{color:#331428}
+.sm{display:none}
+@media (max-width:900px){.trust-in{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-top{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:760px){
+header nav{gap:10px !important;flex-wrap:nowrap !important}
+header > div{flex-wrap:nowrap !important;padding:12px 16px !important}
+.nav-link{display:none}
+.lg{display:none}.sm{display:inline}
+.nav-quiz{padding:8px 14px;min-height:40px}
+.nav-join{padding:8px 16px !important;min-height:40px !important}
+.brand span{font-size:18px}.brand img{width:36px;height:36px}
+.flip-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:4px 24px 14px;scrollbar-width:none}
+.flip-grid::-webkit-scrollbar{display:none}
+.flip{flex:0 0 78%;scroll-snap-align:start}
+.trust-in{grid-template-columns:1fr 1fr;gap:16px;padding:22px 20px}
+.trust-d{font-size:13px}
+.ft-top{grid-template-columns:1fr}
+}
 /* flip cards */
 .flip-hint{margin:-20px 0 0;font-size:14px;color:#4D3A47}
 .flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
@@ -63,7 +111,7 @@ html{scroll-behavior:smooth}
 .flip-name{font-size:17px;font-weight:600}
 .flip-tag{font-size:15px;line-height:1.5;color:#4D3A47}
 .flip-fact{font-size:15px;line-height:1.55}
-.flip-more{margin-top:auto;font-size:13px;font-weight:600;letter-spacing:.04em;color:#B9955B}
+.flip-more{margin-top:auto;font-size:13px;font-weight:600;letter-spacing:.04em;color:#7E5F25}
 .flip-back .flip-more{color:#F6F3FA}
 /* meal tool */
 .tool-card{background:#FFFFFF;border:1px solid #E2DCEC;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 40px rgba(51,20,40,.06)}
@@ -134,6 +182,10 @@ footer{padding-bottom:80px}
 .flip[aria-pressed=true] .flip-inner{transform:none}.flip[aria-pressed=true] .flip-front{visibility:hidden}.flip-back{transform:none;visibility:hidden}.flip[aria-pressed=true] .flip-back{visibility:visible}
 }
 .faq details p{margin:0 0 20px;font-size:16px;line-height:1.6;color:#4D3A47}
+@media (max-width:760px){
+.flip-grid{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;gap:12px;margin:0 -24px;padding:4px 24px 14px;scrollbar-width:none}
+.flip-grid .flip{flex:0 0 78%;scroll-snap-align:start}
+}
 </style>
 </head>
 <body>
@@ -143,11 +195,11 @@ footer{padding-bottom:80px}
 <div style="max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" class="brand" aria-label="Vorare home"><img src="/assets/vorare-mark.svg" alt="" width="44" height="44"><span>VORARE</span></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
-<a href="#inside" style="text-decoration: none">What's inside</a>
-<a href="#how" style="text-decoration: none">How to take it</a>
-<a href="#faq" style="text-decoration: none">FAQ</a>
-<a href="#quiz" class="nav-quiz">Take the quiz</a>
-<a href="#waitlist" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 12px 20px; border-radius: 999px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
+<a href="#inside" class="nav-link" style="text-decoration: none">What's inside</a>
+<a href="#how" class="nav-link" style="text-decoration: none">How to take it</a>
+<a href="#faq" class="nav-link" style="text-decoration: none">FAQ</a>
+<a href="#quiz" class="nav-quiz"><span class="lg">Take the&nbsp;quiz</span><span class="sm">Quiz</span></a>
+<a href="#waitlist" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 12px 20px; border-radius: 999px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center" class="nav-join">Join<span class="lg">&nbsp;the waitlist</span></a>
 </nav>
 </div>
 </header>
@@ -158,9 +210,17 @@ footer{padding-bottom:80px}
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #331428">Launching early 2027</p>
 <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(42px, 6vw, 68px); line-height: 1.05; color: #331428">Forgot to eat again?</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Vorare Appetite Booster pairs botanical bitters with creatine monohydrate to support a healthy appetite.*</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a href="#waitlist" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
-<a href="#quiz" class="hero-quiz">Take the 20-second quiz &rarr;</a>
+<div class="hero-cta">
+<form class="wl-form wl-left" data-loc="hero" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
+<label for="hero-email" class="wl-sr">Email address</label>
+<input id="hero-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
+<input type="hidden" name="ml-submit" value="1">
+<input type="hidden" name="anticsrf" value="true">
+<button type="submit">Join the waitlist</button>
+</form>
+<p class="wl-msg" role="status" aria-live="polite"></p>
+<p class="wl-legal">By joining, you agree to our <a href="/privacy.html">Privacy Policy</a>. No spam. Unsubscribe anytime.</p>
+<a href="#quiz" class="hero-quiz"><span class="lg">Not sure yet? </span>Take the 20-second quiz &rarr;</a>
 </div>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center">
@@ -177,13 +237,22 @@ footer{padding-bottom:80px}
 </div>
 </section>
 
+<section class="trust" aria-label="Why trust Vorare">
+<div class="trust-in">
+<div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h5" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">Every amount on the label</p><p class="trust-d">Exact milligrams for all five active ingredients. No proprietary blends.</p></div></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3v4 M12 17v4 M5 12H3 M21 12h-2 M7 7 5.5 5.5 M18.5 18.5 17 17 M4 20 20 4" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">No caffeine or stimulants</p><p class="trust-d">Nothing in the formula is a stimulant.</p></div></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 4a4 4 0 0 1 8 0v16a4 4 0 0 1-8 0z M8 12h8" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">Clear veggie capsules</p><p class="trust-d">Two capsules a day, taken with a meal.</p></div></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 5h14v15H5z M5 9h14 M9 3v4 M15 3v4" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">30-day supply</p><p class="trust-d">60 capsules in every bottle.</p></div></div>
+</div>
+</section>
+
 <section id="inside" style="background: #F6F3FA">
 <div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 40rem">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #732D33">What's inside</p>
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1">Five active ingredients. Two capsules a day.</h2>
 </div>
-<p class="flip-hint">Tap a card to learn more.</p>
+<p class="flip-hint"><span class="sm">Swipe and tap</span><span class="lg">Tap</span> a card to learn more.</p>
 <div class="flip-grid">
 <button type="button" class="flip" aria-pressed="false" aria-label="Creatine Monohydrate: show details">
 <span class="flip-inner">
@@ -227,12 +296,11 @@ footer{padding-bottom:80px}
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #FFFFFF">Two capsules, once a day, with a meal.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E2DCEC">Or as recommended by your healthcare practitioner. 60 clear veggie capsules per bottle — a 30-day supply.</p>
 </div>
-<div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-<div style="border: 1px solid #B9955B; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #D8BE8E">2</span><span style="font-size: 15px; color: #E2DCEC">capsules per serving</span></div>
-<div style="border: 1px solid #B9955B; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #D8BE8E">30</span><span style="font-size: 15px; color: #E2DCEC">servings per bottle</span></div>
-<div style="border: 1px solid #B9955B; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #D8BE8E">5</span><span style="font-size: 15px; color: #E2DCEC">active ingredients</span></div>
-<div style="border: 1px solid #B9955B; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #D8BE8E">Veggie</span><span style="font-size: 15px; color: #E2DCEC">clear capsules</span></div>
-</div>
+<ol class="steps">
+<li><span class="step-n">1</span><div><p class="step-t">Take two capsules</p><p class="step-d">One serving is two clear veggie capsules.</p></div></li>
+<li><span class="step-n">2</span><div><p class="step-t">With a meal</p><p class="step-d">Breakfast, lunch or dinner. Whatever fits your day.</p></div></li>
+<li><span class="step-n">3</span><div><p class="step-t">Once a day</p><p class="step-d">Set a free meal reminder below to help it stick.</p></div></li>
+</ol>
 </div>
 </section>
 
@@ -320,26 +388,27 @@ footer{padding-bottom:80px}
 <div style="max-width: 760px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #331428">Get on the list for launch day.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #331428">Waitlist members hear first when Vorare drops in early 2027.</p>
-<form id="waitlist-form" class="wl-form" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
+<form class="wl-form" data-loc="bottom" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
 <label for="wl-email" class="wl-sr">Email address</label>
 <input id="wl-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
 <input type="hidden" name="ml-submit" value="1">
 <input type="hidden" name="anticsrf" value="true">
 <button type="submit">Join the waitlist</button>
 </form>
-<p id="wl-msg" role="status" aria-live="polite" style="margin: 0; min-height: 1.5em; font-size: 16px; font-weight: 600; color: #331428"></p>
-<p style="margin: 0; font-size: 13px; color: #331428">No spam. Just a heads-up when Vorare launches. Unsubscribe anytime.</p>
+<p class="wl-msg" role="status" aria-live="polite"></p>
+<p class="wl-legal">By joining, you agree to our <a href="/privacy.html">Privacy Policy</a>. No spam. Unsubscribe anytime.</p>
 </div>
 </section>
 
-<footer style="background: #F6F3FA; border-top: 1px solid #E2DCEC">
-<div style="max-width: 1160px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<img src="/assets/vorare-logo-badge.svg" alt="Vorare" width="96" height="96" style="display:block">
-<a href="https://www.instagram.com/vorare_supply/" style="font-size: 15px">Instagram @vorare_supply</a>
+<footer class="site-footer">
+<div class="ft-in">
+<div class="ft-top">
+<div class="ft-brand"><img src="/assets/vorare-logo-badge.svg" alt="Vorare" width="96" height="96"><p>Vorare Appetite Booster. Botanical bitters and creatine, two capsules a day. Launching early 2027.</p></div>
+<nav class="ft-col" aria-label="Footer"><p class="ft-h">Explore</p><a href="#inside">What's inside</a><a href="#quiz">Take the quiz</a><a href="#reminders">Meal reminders</a><a href="#faq">FAQ</a><a href="#waitlist">Join the waitlist</a></nav>
+<div class="ft-col"><p class="ft-h">Connect</p><a href="https://www.instagram.com/vorare_supply/">Instagram @vorare_supply</a><span>Vorare<br>1500 Chestnut St. Suite 2 #1656<br>Philadelphia, PA 19102</span></div>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4D3A47">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease. Do not use if pregnant or nursing. Consult your healthcare practitioner before use if you are taking medication or have a medical condition. Keep out of reach of children.</p>
-<p style="margin: 0; font-size: 13px; color: #4D3A47">Vorare · 1500 Chestnut St. Suite 2 #1656 · Philadelphia, PA 19102</p>
+<p class="ft-disc">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease. Do not use if pregnant or nursing. Consult your healthcare practitioner before use if you are taking medication or have a medical condition. Keep out of reach of children.</p>
+<div class="ft-bottom"><span>&copy; 2026 Vorare. All rights reserved.</span><a href="/privacy.html">Privacy Policy</a></div>
 </div>
 </footer>
 
@@ -348,22 +417,29 @@ footer{padding-bottom:80px}
 
 <script>
 (function(){
-  var f=document.getElementById('waitlist-form'),m=document.getElementById('wl-msg');
-  if(!f)return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var em=f.querySelector('input[type=email]'),b=f.querySelector('button');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){m.textContent='Please enter a valid email address.';em.focus();return;}
-    b.disabled=true;m.textContent='Adding you to the list…';
-    fetch(f.action,{method:'POST',body:new FormData(f)})
-      .then(function(r){return r.json().catch(function(){return {success:r.ok};});})
-      .then(function(d){
-        if(d&&d.success){f.style.display='none';m.textContent="You're on the list! We'll email you when Vorare launches.";
-          if(window.gtag)gtag('event','generate_lead',{method:'waitlist'});}
-        else{b.disabled=false;m.textContent='Something went wrong. Please try again.';}
-      })
-      .catch(function(){b.disabled=false;m.textContent='Something went wrong. Please try again.';});
-  });
+  var RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function attach(f){
+    if(!f||f.__wl)return;f.__wl=1;
+    var m=f.nextElementSibling&&f.nextElementSibling.classList.contains('wl-msg')?f.nextElementSibling:null;
+    function say(t){if(m)m.textContent=t;}
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var em=f.querySelector('input[type=email]'),b=f.querySelector('button');
+      if(!RE.test(em.value.trim())){say('Please enter a valid email address.');em.focus();return;}
+      b.disabled=true;say('Adding you to the list…');
+      fetch(f.action,{method:'POST',body:new FormData(f)})
+        .then(function(r){return r.json().catch(function(){return {success:r.ok};});})
+        .then(function(d){
+          if(d&&d.success){
+            f.style.display='none';say("You're on the list! We'll email you when Vorare launches.");
+            if(window.gtag)gtag('event','generate_lead',{method:'waitlist',location:f.getAttribute('data-loc')||''});
+          } else {b.disabled=false;say('Something went wrong. Please try again.');}
+        })
+        .catch(function(){b.disabled=false;say('Something went wrong. Please try again.');});
+    });
+  }
+  window.vorareAttachForms=function(root){[].forEach.call((root||document).querySelectorAll('form.wl-form'),attach);};
+  window.vorareAttachForms();
 })();
 </script>
 <script>
@@ -497,6 +573,7 @@ footer{padding-bottom:80px}
       {min:3,badge:'The on-the-go eater',title:'Vorare could fit right into your routine.'},
       {min:0,badge:'The curious one',title:"You've got a good rhythm. Vorare can be part of it."}
     ];
+    var QFORM='<form class="wl-form" data-loc="quiz" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate><label for="quiz-email" class="wl-sr">Email address</label><input id="quiz-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button type="submit">Join the waitlist</button></form><p class="wl-msg" role="status" aria-live="polite"></p><p class="wl-legal">By joining, you agree to our <a href="/privacy.html">Privacy Policy</a>. No spam. Unsubscribe anytime.</p>';
     var i=0,score=0,picks=[];
     function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function render(){
@@ -517,7 +594,8 @@ footer{padding-bottom:80px}
         box.innerHTML='<div class="q-progress"><span style="width:100%"></span></div><div class="q-result">'+
           '<span class="q-badge">'+r.badge+'</span><h3 class="q-title">'+r.title+'</h3>'+
           '<p class="q-sub">Here’s how Vorare fits you</p><ul class="q-why">'+why+'</ul>'+
-          '<div class="q-actions"><a href="#waitlist" class="btn-dark">Join the waitlist</a><a href="#reminders" class="q-link">Set meal reminders</a><button type="button" class="q-link" id="q-again">Retake quiz</button></div></div>';
+          '<p class="q-sub">Be first to know when it launches</p>'+QFORM+'<div class="q-actions"><a href="#reminders" class="q-link">Set meal reminders</a><button type="button" class="q-link" id="q-again">Retake quiz</button></div></div>';
+        if(window.vorareAttachForms)window.vorareAttachForms(box);
         document.getElementById('q-again').addEventListener('click',function(){i=0;score=0;picks=[];render();});
         track('quiz_complete',{result:r.badge});
         var qs=document.getElementById('quiz');if(qs&&qs.getBoundingClientRect().top<0)qs.scrollIntoView({behavior:'smooth'});
