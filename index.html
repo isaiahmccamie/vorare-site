@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDC8W72P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vorare — Appetite Booster | Join the Waitlist</title>
@@ -13,6 +19,20 @@
 body{margin:0;background:#F6F3FA}
 a{color:#331428}a:hover{color:#732D33}
 html{scroll-behavior:smooth}
+.faq{display:flex;flex-direction:column;gap:12px}
+.faq details{background:#FFFFFF;border:1px solid #E2DCEC;border-radius:18px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 32px 20px 0;font-size:18px;font-weight:600;color:#331428;position:relative;min-height:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-family:Fraunces,Georgia,serif;font-size:26px;color:#6B5FA8}
+.faq details[open] summary::after{content:"\2212"}
+.wl-form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%;max-width:520px}
+.wl-form input[type=email]{flex:1 1 260px;min-width:0;min-height:52px;box-sizing:border-box;padding:0 22px;border:2px solid #331428;border-radius:999px;background:#FFFFFF;font:inherit;font-size:17px;color:#331428}
+.wl-form input[type=email]:focus{outline:3px solid #F6F3FA;outline-offset:2px}
+.wl-form button{min-height:52px;padding:0 28px;border:0;border-radius:999px;background:#331428;color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.wl-form button:hover{background:#732D33}
+.wl-form button[disabled]{opacity:.6;cursor:wait}
+.wl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.faq details p{margin:0 0 20px;font-size:16px;line-height:1.6;color:#4D3A47}
 </style>
 </head>
 <body>
@@ -24,7 +44,8 @@ html{scroll-behavior:smooth}
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
 <a href="#inside" style="text-decoration: none">What's inside</a>
 <a href="#how" style="text-decoration: none">How to take it</a>
-<a href="https://forms.gle/5ha5ZQS5i1aR4VGN7" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 12px 20px; border-radius: 999px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
+<a href="#faq" style="text-decoration: none">FAQ</a>
+<a href="#waitlist" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 12px 20px; border-radius: 999px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
 </nav>
 </div>
 </header>
@@ -36,7 +57,7 @@ html{scroll-behavior:smooth}
 <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(42px, 6vw, 68px); line-height: 1.05; color: #331428">Forgot to eat again?</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Vorare Appetite Booster pairs botanical bitters with creatine monohydrate to support a healthy appetite.*</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a href="https://forms.gle/5ha5ZQS5i1aR4VGN7" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
+<a href="#waitlist" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
 <span style="font-size: 15px; color: #331428">Be first to know when it drops.</span>
 </div>
 </div>
@@ -113,11 +134,54 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section style="background: #A199CB">
+<section id="faq" style="background: #F6F3FA">
+<div style="max-width: 820px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #732D33">FAQ</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1">Questions, answered.</h2>
+</div>
+<div class="faq">
+<details>
+<summary>Who is Vorare for?</summary>
+<p>Adults who want to support a healthy appetite, like people with busy days who forget to eat or anyone who wants a little help at mealtime.*</p>
+</details>
+<details>
+<summary>How does it work?</summary>
+<p>Vorare pairs traditional bitter botanicals (gentian root, blessed thistle and ginger) with creatine monohydrate and a touch of black pepper extract. Bitters have been taken before meals for centuries, and creatine is one of the most widely studied supplements.*</p>
+</details>
+<details>
+<summary>How do I take it?</summary>
+<p>Take two capsules once a day with a meal, or as recommended by your healthcare practitioner. Each bottle holds 60 capsules, which is a 30-day supply.</p>
+</details>
+<details>
+<summary>Does it have caffeine or stimulants?</summary>
+<p>No. The five active ingredients are creatine monohydrate, ginger extract, blessed thistle, gentian root extract and black pepper extract. The other ingredients are rice flour, cellulose (the capsule) and magnesium stearate.</p>
+</details>
+<details>
+<summary>Can I take it if I'm pregnant, nursing or on medication?</summary>
+<p>Do not use Vorare if you are pregnant or nursing. If you take medication or have a medical condition, talk to your healthcare practitioner before using it.</p>
+</details>
+<details>
+<summary>When and where can I buy it?</summary>
+<p>Vorare launches in early 2027. Join the waitlist and you'll hear first when it's available.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="waitlist" style="background: #A199CB">
 <div style="max-width: 760px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #331428">Get on the list for launch day.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #331428">Waitlist members hear first when Vorare drops in early 2027.</p>
-<a href="https://forms.gle/5ha5ZQS5i1aR4VGN7" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
+<form id="waitlist-form" class="wl-form" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
+<label for="wl-email" class="wl-sr">Email address</label>
+<input id="wl-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
+<input type="hidden" name="ml-submit" value="1">
+<input type="hidden" name="anticsrf" value="true">
+<button type="submit">Join the waitlist</button>
+</form>
+<p id="wl-msg" role="status" aria-live="polite" style="margin: 0; min-height: 1.5em; font-size: 16px; font-weight: 600; color: #331428"></p>
+<p style="margin: 0; font-size: 13px; color: #331428">No spam. Just a heads-up when Vorare launches. Unsubscribe anytime.</p>
 </div>
 </section>
 
@@ -133,5 +197,25 @@ html{scroll-behavior:smooth}
 </footer>
 
 </div>
+<script>
+(function(){
+  var f=document.getElementById('waitlist-form'),m=document.getElementById('wl-msg');
+  if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.querySelector('input[type=email]'),b=f.querySelector('button');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){m.textContent='Please enter a valid email address.';em.focus();return;}
+    b.disabled=true;m.textContent='Adding you to the list…';
+    fetch(f.action,{method:'POST',body:new FormData(f)})
+      .then(function(r){return r.json().catch(function(){return {success:r.ok};});})
+      .then(function(d){
+        if(d&&d.success){f.style.display='none';m.textContent="You're on the list! We'll email you when Vorare launches.";
+          if(window.gtag)gtag('event','generate_lead',{method:'waitlist'});}
+        else{b.disabled=false;m.textContent='Something went wrong. Please try again.';}
+      })
+      .catch(function(){b.disabled=false;m.textContent='Something went wrong. Please try again.';});
+  });
+})();
+</script>
 </body>
 </html>
