@@ -73,6 +73,15 @@ html{scroll-behavior:smooth}
 .inapp-tip{background:#FFF7E6;border:1px solid #D8BE8E;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;color:#331428}
 .tool-note{margin:0;font-size:13px;line-height:1.5;color:#4D3A47}
 /* quiz */
+.nav-quiz{text-decoration:none;border:2px solid #6B5FA8;color:#6B5FA8 !important;padding:10px 18px;border-radius:999px;font-weight:600;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+.nav-quiz:hover{background:#6B5FA8;color:#FFFFFF !important}
+.hero-quiz{text-decoration:none;border:2px solid #331428;color:#331428;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center;background:rgba(246,243,250,.35)}
+.hero-quiz:hover{background:#F6F3FA}
+.q-why{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.q-why li{background:#FFFFFF;border:1px solid #E2DCEC;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.q-said{font-size:13px;font-weight:600;color:#6B5FA8}
+.q-reason{font-size:15px;line-height:1.5;color:#331428}
+.q-sub{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#732D33}
 .quiz-box{background:#F6F3FA;color:#331428;border-radius:22px;padding:28px;min-height:300px;display:flex;flex-direction:column;gap:18px}
 .q-progress{height:6px;background:#E2DCEC;border-radius:99px;overflow:hidden}
 .q-progress span{display:block;height:100%;background:#B9955B;transition:width .4s ease}
@@ -117,6 +126,7 @@ footer{padding-bottom:80px}
 <a href="#inside" style="text-decoration: none">What's inside</a>
 <a href="#how" style="text-decoration: none">How to take it</a>
 <a href="#faq" style="text-decoration: none">FAQ</a>
+<a href="#quiz" class="nav-quiz">Take the quiz</a>
 <a href="#waitlist" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 12px 20px; border-radius: 999px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
 </nav>
 </div>
@@ -130,7 +140,7 @@ footer{padding-bottom:80px}
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Vorare Appetite Booster pairs botanical bitters with creatine monohydrate to support a healthy appetite.*</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
 <a href="#waitlist" style="text-decoration: none; background: #331428; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Join the waitlist</a>
-<span style="font-size: 15px; color: #331428">Be first to know when it drops.</span>
+<a href="#quiz" class="hero-quiz">Take the 20-second quiz &rarr;</a>
 </div>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center">
@@ -441,17 +451,30 @@ footer{padding-bottom:80px}
   var box=document.getElementById('quiz-box');
   if(box){
     var Q=[
-      {q:'How often do busy days make you skip a meal?',a:[['All the time',2],['Sometimes',1],['Rarely',0]]},
-      {q:'What does your lunch usually look like?',a:[["I forget until I'm starving",2],["Whatever's fastest",1],['A real meal most days',0]]},
-      {q:'What would help most at mealtime?',a:[['A reminder to actually eat',2],['Something easy to add to my routine',1],["I'm just curious",0]]},
-      {q:'How do you feel about a daily capsule?',a:[['I already take supplements',2],["I'm open to it",1],['Not sure yet',0]]}
+      {q:'How often do busy days make you skip a meal?',a:[
+        ['All the time',2,'Vorare was built for exactly this. Two capsules with a meal, made to support a healthy appetite on your busiest days.*'],
+        ['Sometimes',1,'Vorare gives your meals a steady anchor, so a hectic day is less likely to throw off your routine.*'],
+        ['Rarely',0,'Vorare can simply be an easy addition to the good routine you already have.']]},
+      {q:'What does your lunch usually look like?',a:[
+        ["I forget until I'm starving",2,'Pair Vorare with our free meal reminders on this page so lunch stops sneaking past you.'],
+        ["Whatever's fastest",1,"Vorare fits around quick meals. Just take two capsules with whatever you're eating."],
+        ['A real meal most days',0,'Take Vorare with that meal. No extra step needed.']]},
+      {q:'What would help most at mealtime?',a:[
+        ['A reminder to actually eat',2,'Set your free meal reminders below, and take Vorare when one goes off.'],
+        ['Something easy to add to my routine',1,"Two capsules, once a day, with a meal. That's the whole routine."],
+        ["I'm just curious",0,"Tap the ingredient cards to see exactly what's inside and where each one comes from."]]},
+      {q:'How do you feel about a daily capsule?',a:[
+        ['I already take supplements',2,'Vorare slides right into your daily lineup: five active ingredients, with no caffeine or stimulants.'],
+        ["I'm open to it",1,"It's a simple start: one serving a day with a meal, and no caffeine or stimulants."],
+        ['Not sure yet',0,'Check the FAQ for exactly what is inside, and talk to your healthcare practitioner if you take medication.']]}
     ];
     var R=[
-      {min:6,badge:'The busy skipper',title:'Vorare was made for days like yours.',text:"Your schedule runs fast and meals slip. Vorare is two capsules with a meal, made to fit into routines exactly like yours.*"},
-      {min:3,badge:'The on-the-go eater',title:'Vorare could fit right into your routine.',text:"You eat on the run more often than you'd like. Two capsules a day with a meal is easy to stick to.*"},
-      {min:0,badge:'The curious one',title:"You've got a good rhythm. Stay in the loop.",text:"Meals mostly happen for you, but if your days get busier, Vorare will be here. Join the waitlist to hear when it launches."}
+      {min:6,badge:'The busy skipper',title:'Vorare was made for days like yours.'},
+      {min:3,badge:'The on-the-go eater',title:'Vorare could fit right into your routine.'},
+      {min:0,badge:'The curious one',title:"You've got a good rhythm. Vorare can be part of it."}
     ];
-    var i=0,score=0;
+    var i=0,score=0,picks=[];
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function render(){
       if(i<Q.length){
         var q=Q[i];
@@ -460,17 +483,20 @@ footer{padding-bottom:80px}
         var o=box.querySelector('.q-opts');
         q.a.forEach(function(ans){
           var b=document.createElement('button');b.type='button';b.textContent=ans[0];
-          b.addEventListener('click',function(){score+=ans[1];i++;render();});
+          b.addEventListener('click',function(){score+=ans[1];picks.push(ans);i++;render();});
           o.appendChild(b);
         });
         if(i===0)track('quiz_start');
       } else {
         var r=R.filter(function(x){return score>=x.min;})[0];
+        var why=picks.map(function(p){return '<li><span class="q-said">You said: “'+esc(p[0])+'”</span><span class="q-reason">'+esc(p[2])+'</span></li>';}).join('');
         box.innerHTML='<div class="q-progress"><span style="width:100%"></span></div><div class="q-result">'+
-          '<span class="q-badge">'+r.badge+'</span><h3 class="q-title">'+r.title+'</h3><p style="margin:0;font-size:16px;line-height:1.6;color:#4D3A47">'+r.text+'</p>'+
+          '<span class="q-badge">'+r.badge+'</span><h3 class="q-title">'+r.title+'</h3>'+
+          '<p class="q-sub">Here’s how Vorare fits you</p><ul class="q-why">'+why+'</ul>'+
           '<div class="q-actions"><a href="#waitlist" class="btn-dark">Join the waitlist</a><a href="#reminders" class="q-link">Set meal reminders</a><button type="button" class="q-link" id="q-again">Retake quiz</button></div></div>';
-        document.getElementById('q-again').addEventListener('click',function(){i=0;score=0;render();});
+        document.getElementById('q-again').addEventListener('click',function(){i=0;score=0;picks=[];render();});
         track('quiz_complete',{result:r.badge});
+        var qs=document.getElementById('quiz');if(qs&&qs.getBoundingClientRect().top<0)qs.scrollIntoView({behavior:'smooth'});
       }
     }
     render();
@@ -485,13 +511,14 @@ footer{padding-bottom:80px}
   }
 
   /* sticky phone bar */
-  var bar=document.getElementById('m-bar'),hero=document.getElementById('top'),wl=document.getElementById('waitlist'),mt=document.getElementById('meal-tool');
+  var bar=document.getElementById('m-bar'),hero=document.getElementById('top'),wl=document.getElementById('waitlist'),mt=document.getElementById('meal-tool'),qz=document.getElementById('quiz-box');
   if(bar&&hero&&wl){
     function upd(){
       var h=hero.getBoundingClientRect().bottom<0,w=wl.getBoundingClientRect();
       var inWl=w.top<window.innerHeight&&w.bottom>0;
       var t=mt?mt.getBoundingClientRect():null,inTool=t&&t.top<window.innerHeight&&t.bottom>0;
-      bar.classList.toggle('show',h&&!inWl&&!inTool);
+      var z=qz?qz.getBoundingClientRect():null,inQuiz=z&&z.top<window.innerHeight&&z.bottom>0;
+      bar.classList.toggle('show',h&&!inWl&&!inTool&&!inQuiz);
     }
     window.addEventListener('scroll',upd,{passive:true});upd();
   }
