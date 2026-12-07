@@ -66,6 +66,10 @@ html{scroll-behavior:smooth}
 .time-pill{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:2px;cursor:pointer}
 .time-pill input[type=time]{font:inherit;font-size:18px;font-weight:600;color:#331428;border:2px solid #6B5FA8;border-radius:12px;padding:8px 12px;background:#FFFFFF;min-height:44px;cursor:pointer}
 .time-pill input[type=time]:focus{outline:3px solid #A199CB;outline-offset:2px}
+.time-pill input[type=time]:hover{background:#F6F3FA;border-color:#331428}
+.time-pill input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer;padding:4px;border-radius:8px;opacity:.75;transition:background .2s,opacity .2s}
+.time-pill input[type=time]::-webkit-calendar-picker-indicator:hover{background:#E2DCEC;opacity:1}
+.time-edit{cursor:pointer}
 .time-edit{font-size:12px;font-weight:600;color:#6B5FA8}
 .cal-opt{display:flex;flex-direction:column;gap:8px}
 .cal-opt[hidden],.inapp-tip[hidden]{display:none}
@@ -419,6 +423,10 @@ footer{padding-bottom:80px}
       msg.textContent=gStep<list.length?'✓ '+x.meal+' opened. Tap Save in Google Calendar, then come back and tap the button for '+list[gStep].meal.toLowerCase()+'.':'✓ '+x.meal+' opened. Tap Save in Google Calendar and you’re all set!';
       if(gStep<list.length)gBtn.textContent='Next: add '+list[gStep].meal.toLowerCase()+' ('+(gStep+1)+' of '+list.length+') →';
       else gBtn.textContent='All set! Start over';
+    });
+    rows.forEach(function(r){
+      var ti=r.querySelector('input[type=time]');
+      ti.addEventListener('click',function(){try{if(ti.showPicker)ti.showPicker();}catch(e){}});
     });
     rows.forEach(function(r){
       ['input','change'].forEach(function(ev){r.addEventListener(ev,function(){gStep=0;msg.textContent='';updG();});});
