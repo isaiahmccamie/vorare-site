@@ -1,0 +1,24 @@
+name: Count waitlist referrals
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: referrals
+  cancel-in-progress: false
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Count referrals and grant rewards
+        env:
+          MAILERLITE_TOKEN: ${{ secrets.MAILERLITE_TOKEN }}
+        run: node scripts/referrals.mjs
