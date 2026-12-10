@@ -193,6 +193,13 @@ header > div{flex-wrap:nowrap !important;padding:12px 16px !important}
 /* quiz */
 .nav-quiz{text-decoration:none;border:2px solid #6B5FA8;color:#6B5FA8 !important;padding:10px 18px;border-radius:999px;font-weight:600;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
 .nav-quiz:hover{background:#6B5FA8;color:#FFFFFF !important}
+header nav{gap:10px !important}
+.nav-link{color:#331428;font-weight:600;padding:10px 18px;border-radius:999px;background:#E6DFF2;border:1.5px solid #D2C7E6;min-height:44px;box-sizing:border-box;align-items:center;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.nav-link:hover{background:#6B5FA8;border-color:#6B5FA8;color:#FFFFFF;transform:translateY(-1px)}
+.nav-quiz{transition:background .15s,color .15s,transform .15s}.nav-quiz:hover{transform:translateY(-1px)}
+.nav-join{transition:transform .15s,box-shadow .15s,background .15s;box-shadow:0 4px 12px rgba(51,20,40,.25)}
+.nav-join:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(51,20,40,.35);background:#4A1F3A !important}
+.nav-link:focus-visible,.nav-quiz:focus-visible,.nav-join:focus-visible{outline:3px solid #B9955B;outline-offset:2px}
 .hero-quiz{text-decoration:none;border:2px solid #331428;color:#331428;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center;background:rgba(246,243,250,.35)}
 .hero-quiz:hover{background:#F6F3FA}
 .q-why{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
