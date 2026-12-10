@@ -71,8 +71,10 @@ html{scroll-behavior:smooth}
 .wl-legal{margin:0;font-size:13px;line-height:1.5;color:#331428}
 .wl-legal a{color:#331428;text-decoration:underline}
 .hero-cta .hero-quiz{margin-top:6px}
-.hero-offer{margin:0;font-size:19px;line-height:1.4;font-weight:600;color:#331428}
-.hero-offer strong{background:#F6F3FA;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.hero-offer{margin:2px 0 4px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#331428;color:#F6F3FA;padding:12px 18px 12px 12px;border-radius:16px;font-size:18px;line-height:1.35;font-weight:600;box-shadow:0 10px 24px rgba(51,20,40,.28);border:1.5px solid #D8BE8E}
+.hero-offer .offer-tag{background:#D8BE8E;color:#331428;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.hero-offer strong{color:#E9CF9A;font-size:24px;font-weight:800;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.hero-offer{animation:offerIn .7s ease-out .2s both}@keyframes offerIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}}
 @media (max-width:760px){.hero-wrap{padding-top:36px !important;gap:32px !important}.hero-cta{order:3}.hero-sub{order:4;font-size:17px !important}}
 .trust{background:#FFFFFF;border-bottom:1px solid #E2DCEC}
 .trust-in{max-width:1160px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -259,7 +261,7 @@ footer{padding-bottom:80px}
 <p class="hero-sub" style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Too busy to remember lunch, or just not hungry? Vorare Appetite Booster pairs traditional bitter botanicals with creatine monohydrate, two capsules before each meal, to support a healthy appetite.*</p>
 <div class="hero-cta">
 <p id="ref-welcome" class="ref-welcome" hidden>&#10024; A friend invited you to the Vorare waitlist</p>
-<p class="hero-offer">Join the waitlist and get <strong>20% off</strong> at launch.</p>
+<p class="hero-offer"><span class="offer-tag">Launch offer</span><span>Join the waitlist and get <strong>20% off</strong> at launch.</span></p>
 <form class="wl-form wl-left" data-loc="hero" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
 <label for="hero-email" class="wl-sr">Email address</label>
 <input id="hero-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
