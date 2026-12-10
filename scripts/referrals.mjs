@@ -78,17 +78,38 @@ async function allActiveSubscribers() {
 
 const norm = (v) => (v == null ? '' : String(v).trim().toUpperCase());
 
+// One key per real inbox: lowercase, drop +tags, and drop dots for Gmail addresses.
+function inboxKey(email) {
+  const e = String(email || '').trim().toLowerCase();
+  const at = e.lastIndexOf('@');
+  if (at < 1) return '';
+  let user = e.slice(0, at).split('+')[0];
+  let domain = e.slice(at + 1);
+  if (domain === 'googlemail.com') domain = 'gmail.com';
+  if (domain === 'gmail.com') user = user.replace(/\./g, '');
+  return user + '@' + domain;
+}
+
 async function main() {
   await ensureField();
   const groupIds = await ensureGroups();
   const subs = await allActiveSubscribers();
 
-  // Count active signups per referral code.
+  // Count verified signups per referral code.
+  // A referral counts only if the friend is still active (bounced fake addresses drop out),
+  // has opened at least one email, and isn't a duplicate of an address already counted
+  // (Gmail dots and +tags are treated as the same inbox).
   const counts = new Map();
+  const seen = new Set();
   for (const s of subs) {
     const by = norm(s.fields?.referred_by);
     const own = norm(s.fields?.ref_code);
-    if (by && by !== own) counts.set(by, (counts.get(by) || 0) + 1);
+    if (!by || by === own) continue;
+    if (!(Number(s.opens_count) > 0)) continue;
+    const inbox = inboxKey(s.email);
+    if (!inbox || seen.has(inbox)) continue;
+    seen.add(inbox);
+    counts.set(by, (counts.get(by) || 0) + 1);
   }
 
   let updated = 0;

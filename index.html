@@ -62,6 +62,7 @@ html{scroll-behavior:smooth}
 .ref-tiers li{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.4}
 .ref-tiers b{min-width:78px;color:#6B5FA8}
 .ref-fine{margin:10px 0 0;font-size:12px;color:#4D3A47}
+.ref-welcome[hidden]{display:none}
 .ref-welcome{display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:999px;background:#FFFFFF;border:1.5px solid #E2DCEC;font-size:14px;font-weight:600;color:#331428}
 .wl-rewards{list-style:none;padding:0;margin:18px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .wl-rewards li{padding:8px 14px;border-radius:999px;border:1.5px solid #D8BE8E;font-size:14px;color:#331428;background:rgba(255,255,255,.6)}
@@ -70,6 +71,9 @@ html{scroll-behavior:smooth}
 .wl-legal{margin:0;font-size:13px;line-height:1.5;color:#331428}
 .wl-legal a{color:#331428;text-decoration:underline}
 .hero-cta .hero-quiz{margin-top:6px}
+.hero-offer{margin:0;font-size:19px;line-height:1.4;font-weight:600;color:#331428}
+.hero-offer strong{background:#F6F3FA;padding:2px 8px;border-radius:6px;white-space:nowrap}
+@media (max-width:760px){.hero-wrap{padding-top:36px !important;gap:32px !important}.hero-cta{order:3}.hero-sub{order:4;font-size:17px !important}}
 .trust{background:#FFFFFF;border-bottom:1px solid #E2DCEC}
 .trust-in{max-width:1160px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .trust-item{display:flex;gap:12px;align-items:flex-start}
@@ -248,13 +252,14 @@ footer{padding-bottom:80px}
 </header>
 
 <section id="top" style="background: #A199CB">
-<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div class="hero-wrap" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #331428">Launching early 2027</p>
 <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.05; color: #331428">For days when eating feels like a chore.</h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Too busy to remember lunch, or just not hungry? Vorare Appetite Booster pairs traditional bitter botanicals with creatine monohydrate, two capsules a day with a meal, to support a healthy appetite.*</p>
+<p class="hero-sub" style="margin: 0; font-size: 20px; line-height: 1.55; color: #331428; max-width: 34rem">Too busy to remember lunch, or just not hungry? Vorare Appetite Booster pairs traditional bitter botanicals with creatine monohydrate, two capsules a day with a meal, to support a healthy appetite.*</p>
 <div class="hero-cta">
 <p id="ref-welcome" class="ref-welcome" hidden>&#10024; A friend invited you to the Vorare waitlist</p>
+<p class="hero-offer">Join the waitlist and get <strong>20% off</strong> at launch.</p>
 <form class="wl-form wl-left" data-loc="hero" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
 <label for="hero-email" class="wl-sr">Email address</label>
 <input id="hero-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
@@ -279,24 +284,6 @@ footer{padding-bottom:80px}
 <div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3v4 M12 17v4 M5 12H3 M21 12h-2 M7 7 5.5 5.5 M18.5 18.5 17 17 M4 20 20 4" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">No caffeine or stimulants</p><p class="trust-d">Nothing in the formula is a stimulant.</p></div></div>
 <div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 4a4 4 0 0 1 8 0v16a4 4 0 0 1-8 0z M8 12h8" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">Clear veggie capsules</p><p class="trust-d">Two capsules a day, taken with a meal.</p></div></div>
 <div class="trust-item"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 5h14v15H5z M5 9h14 M9 3v4 M15 3v4" fill="none" stroke="#B9955B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="trust-t">30-day supply</p><p class="trust-d">60 capsules in every bottle.</p></div></div>
-</div>
-</section>
-
-<section id="who" style="background: #F6F3FA">
-<div class="who-in">
-<div class="sec-head">
-<p class="eyebrow">Who it's for</p>
-<h2 class="h2">Made for real-life eating.</h2>
-</div>
-<div class="who-grid">
-<div class="who-card"><p class="who-t">Busy days crowd out meals</p><p class="who-d">Back-to-back schedules where lunch turns into a snack, or nothing at all.</p></div>
-<div class="who-card"><p class="who-t">Appetite that doesn't show up</p><p class="who-d">Times when food just isn't calling, even when you know you should eat.</p></div>
-<div class="who-card"><p class="who-t">Routines that need an anchor</p><p class="who-d">You want one simple daily habit, built around a real meal.</p></div>
-</div>
-<div class="who-notes">
-<div class="who-check"><p class="who-nt">Check first</p><p>Do not use if you're pregnant or nursing. Taking medication or have a medical condition? Talk to your healthcare practitioner before using Vorare.</p></div>
-<div class="who-care"><p class="who-nt">A note from us</p><p>Ongoing or unexplained loss of appetite can have many causes. If that sounds like you, please check in with a healthcare professional. Vorare is a dietary supplement, not a substitute for medical care.</p></div>
-</div>
 </div>
 </section>
 
@@ -340,6 +327,24 @@ footer{padding-bottom:80px}
 </button>
 </div>
 <p style="margin: 0; font-size: 14px; color: #4D3A47">Amounts per 2-capsule serving. Other ingredients: rice flour, cellulose (capsule), magnesium stearate.</p>
+</div>
+</section>
+
+<section id="who" style="background: #F6F3FA">
+<div class="who-in">
+<div class="sec-head">
+<p class="eyebrow">Who it's for</p>
+<h2 class="h2">Made for real-life eating.</h2>
+</div>
+<div class="who-grid">
+<div class="who-card"><p class="who-t">Busy days crowd out meals</p><p class="who-d">Back-to-back schedules where lunch turns into a snack, or nothing at all.</p></div>
+<div class="who-card"><p class="who-t">Appetite that doesn't show up</p><p class="who-d">Times when food just isn't calling, even when you know you should eat.</p></div>
+<div class="who-card"><p class="who-t">Routines that need an anchor</p><p class="who-d">You want one simple daily habit, built around a real meal.</p></div>
+</div>
+<div class="who-notes">
+<div class="who-check"><p class="who-nt">Check first</p><p>Do not use if you're pregnant or nursing. Taking medication or have a medical condition? Talk to your healthcare practitioner before using Vorare.</p></div>
+<div class="who-care"><p class="who-nt">A note from us</p><p>Ongoing or unexplained loss of appetite can have many causes. If that sounds like you, please check in with a healthcare professional. Vorare is a dietary supplement, not a substitute for medical care.</p></div>
+</div>
 </div>
 </section>
 
@@ -458,8 +463,8 @@ footer{padding-bottom:80px}
 <section id="waitlist" style="background: #A199CB">
 <div style="max-width: 760px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #331428">Get on the list for launch day.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #331428">Waitlist members hear first when Vorare drops in early 2027. Share your link after you join to unlock rewards.</p>
-<ul class="wl-rewards" aria-label="Referral rewards"><li><b>1 friend:</b> early access</li><li><b>3 friends:</b> 20% off</li><li><b>10 friends:</b> first bottle free</li></ul>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #331428">Everyone on the list gets <strong>20% off</strong> when Vorare launches in early 2027. Share your link after you join to unlock even more.</p>
+<ul class="wl-rewards" aria-label="Referral rewards"><li><b>1 friend:</b> early access</li><li><b>3 friends:</b> 25% off</li><li><b>10 friends:</b> first bottle free</li></ul>
 <form class="wl-form" data-loc="bottom" action="https://assets.mailerlite.com/jsonp/2851721/forms/206158171526399214/subscribe" method="post" novalidate>
 <label for="wl-email" class="wl-sr">Email address</label>
 <input id="wl-email" type="email" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
@@ -510,8 +515,8 @@ footer{padding-bottom:80px}
       '<div class="ref-link"><input readonly aria-label="Your referral link" value="'+link+'"><button type="button" class="ref-copy">Copy</button></div>'+
       '<div class="ref-btns">'+(navigator.share?'<button type="button" class="ref-share">Share</button>':'')+
       '<a class="ref-sms" href="sms:?&body='+encodeURIComponent(msg)+'">Text a friend</a></div>'+
-      '<ul class="ref-tiers"><li><b>1 friend</b><span>Early access before public launch</span></li><li><b>3 friends</b><span>20% off your first order</span></li><li><b>10 friends</b><span>Your first bottle free</span></li></ul>'+
-      '<p class="ref-fine">Friends count when they join with your link. We\'ll email your reward at launch.</p>';
+      '<ul class="ref-tiers"><li><b>1 friend</b><span>Early access before public launch</span></li><li><b>3 friends</b><span>25% off your first order (up from 20%)</span></li><li><b>10 friends</b><span>Your first bottle free</span></li></ul>'+
+      '<p class="ref-fine">Friends count once they join with your link and open their welcome email. We\'ll email your reward at launch.</p>';
     var inp=d.querySelector('input'),cp=d.querySelector('.ref-copy'),sh=d.querySelector('.ref-share');
     cp.addEventListener('click',function(){inp.select();try{navigator.clipboard.writeText(link);}catch(e){document.execCommand('copy');}cp.textContent='Copied!';setTimeout(function(){cp.textContent='Copy';},1800);if(window.gtag)gtag('event','share',{method:'copy',content_type:'referral'});});
     if(sh)sh.addEventListener('click',function(){navigator.share({title:'Vorare waitlist',text:msg.replace(link,''),url:link}).then(function(){if(window.gtag)gtag('event','share',{method:'native',content_type:'referral'});}).catch(function(){});});
