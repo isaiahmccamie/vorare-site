@@ -61,6 +61,12 @@ html{scroll-behavior:smooth}
 .ref-linkbox.copied{border-style:solid;border-color:#2E7D4F;background:#EAF6EE}
 .ref-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#331428;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 @media (hover:hover){.ref-linkbox:hover .ref-tip,.ref-linkbox:focus-visible .ref-tip{opacity:1}}
+.share-ov{position:fixed;inset:0;z-index:1000;background:rgba(51,20,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overflow:auto}
+.share-box{position:relative;width:100%;max-width:520px;background:#F6F3FA;border-radius:20px;padding:26px 20px 20px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.share-box .ref-card{margin:0}
+.share-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;font-size:24px;line-height:1;color:#331428;cursor:pointer}
+.share-eyebrow{margin:0 40px 6px 0;font:700 22px Fraunces,Georgia,serif;color:#331428}
+.share-sub{margin:0 0 14px;font-size:15px;line-height:1.5;color:#4D3A47}
 .ref-copybtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:15px 18px;border:0;border-radius:999px;background:#331428;color:#fff;font:700 16px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(51,20,40,.25);transition:transform .15s,background .15s}
 .ref-copybtn:hover{background:#4A1F3A;transform:translateY(-1px)}
 .ref-copybtn:focus-visible{outline:3px solid #B9955B;outline-offset:2px}
@@ -559,6 +565,21 @@ footer{padding-bottom:80px}
     if(sh)sh.addEventListener('click',function(){navigator.share({title:'Vorare waitlist',text:msg.replace(link,''),url:link}).then(function(){if(window.gtag)gtag('event','share',{method:'native',content_type:'referral'});}).catch(function(){});});
     d.querySelector('.ref-sms').addEventListener('click',function(){if(window.gtag)gtag('event','share',{method:'sms',content_type:'referral'});});
     return d;
+  }
+  var shareCode=(location.search.match(/[?&]share=([A-Za-z0-9]{6})(?:&|$)/)||[])[1];
+  if(shareCode){
+    shareCode=shareCode.toUpperCase();store('vorare_code',shareCode);
+    var ov=document.createElement('div');ov.className='share-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Your referral link');
+    var box=document.createElement('div');box.className='share-box';
+    box.innerHTML='<button type="button" class="share-x" aria-label="Close">&times;</button><p class="share-eyebrow">Your Vorare referral link</p><p class="share-sub">Tap the button to copy it, then paste it to friends. Every friend who joins brings you closer to your reward.</p>';
+    box.appendChild(shareCard(shareCode));ov.appendChild(box);
+    var go=function(){document.body.appendChild(ov);document.body.style.overflow='hidden';var cb=ov.querySelector('.ref-copybtn');if(cb)cb.focus();};
+    if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+    var close=function(){ov.remove();document.body.style.overflow='';if(history.replaceState)history.replaceState(null,'',location.pathname+location.hash);};
+    ov.addEventListener('click',function(e){if(e.target===ov)close();});
+    box.querySelector('.share-x').addEventListener('click',close);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.isConnected)close();});
+    if(window.gtag)gtag('event','share_page_open',{code:shareCode});
   }
   function attach(f){
     if(!f||f.__wl)return;f.__wl=1;
