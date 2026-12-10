@@ -53,6 +53,20 @@ html{scroll-behavior:smooth}
 .ref-card{margin:14px 0 6px;padding:18px;border-radius:18px;background:#FFFFFF;border:1.5px solid #E2DCEC;text-align:left;color:#331428;max-width:520px}
 .ref-h{margin:0 0 10px;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600}
 .ref-link{display:flex;gap:8px}
+.ref-card{min-width:0;max-width:100%;box-sizing:border-box}
+.ref-linkbox{position:relative;display:flex;min-width:0;max-width:100%;box-sizing:border-box;align-items:center;gap:10px;width:100%;padding:10px 10px 10px 14px;border:1.5px dashed #B9955B;border-radius:12px;background:#F6F3FA;cursor:pointer;text-align:left;font:600 14px Inter,system-ui,sans-serif;color:#331428;transition:background .15s,border-color .15s}
+.ref-linkbox:hover{background:#EDE6F6;border-color:#6B5FA8}
+.ref-linkbox:focus-visible{outline:3px solid #B9955B;outline-offset:2px}
+.ref-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ref-copy{flex:none;display:inline-flex;align-items:center;gap:6px;background:#331428;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px}
+.ref-linkbox.copied{border-style:solid;border-color:#2E7D4F;background:#EAF6EE}
+.ref-linkbox.copied .ref-copy{background:#2E7D4F}
+.ref-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#331428;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.ref-linkbox.copied .ref-tip{opacity:1}
+@media (hover:hover){.ref-linkbox:hover .ref-tip,.ref-linkbox:focus-visible .ref-tip{opacity:1}}
+.wl-check{margin:4px 0 0;font-size:14px;line-height:1.5;color:#4D3A47;max-width:520px}
+.wl-check b{color:#331428}
+.wl-fix{background:none;border:0;padding:0;font:inherit;font-weight:600;color:#6B5FA8;text-decoration:underline;cursor:pointer}
 .ref-link input{flex:1;min-width:0;padding:11px 12px;border:1.5px solid #E2DCEC;border-radius:12px;font:500 14px Inter,system-ui,sans-serif;color:#331428;background:#F6F3FA}
 .ref-link button,.ref-btns a,.ref-btns button{border:0;border-radius:999px;padding:11px 18px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
 .ref-link button{background:#331428;color:#fff}
@@ -524,13 +538,18 @@ footer{padding-bottom:80px}
     var link=SITE+'?ref='+code, msg='I just joined the Vorare waitlist. It\'s an appetite supplement launching early 2027. Join with my link: '+link;
     var d=document.createElement('div');d.className='ref-card';
     d.innerHTML='<p class="ref-h">Want rewards? Share your link.</p>'+
-      '<div class="ref-link"><input readonly aria-label="Your referral link" value="'+link+'"><button type="button" class="ref-copy">Copy</button></div>'+
+      '<button type="button" class="ref-linkbox" aria-label="Copy your referral link"><span class="ref-url">'+link.replace(/^https?:\/\//,'')+'</span><span class="ref-copy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="ref-copy-t">Copy</span></span><span class="ref-tip">Click to copy</span></button>'+
       '<div class="ref-btns">'+(navigator.share?'<button type="button" class="ref-share">Share</button>':'')+
       '<a class="ref-sms" href="sms:?&body='+encodeURIComponent(msg)+'">Text a friend</a></div>'+
       '<ul class="ref-tiers"><li><b>1 friend</b><span>Early access before public launch</span></li><li><b>3 friends</b><span>25% off your first order (up from 20%)</span></li><li><b>10 friends</b><span>Your first bottle free</span></li></ul>'+
       '<p class="ref-fine">Friends count once they join with your link and open their welcome email. We\'ll email your reward at launch.</p>';
-    var inp=d.querySelector('input'),cp=d.querySelector('.ref-copy'),sh=d.querySelector('.ref-share');
-    cp.addEventListener('click',function(){inp.select();try{navigator.clipboard.writeText(link);}catch(e){document.execCommand('copy');}cp.textContent='Copied!';setTimeout(function(){cp.textContent='Copy';},1800);if(window.gtag)gtag('event','share',{method:'copy',content_type:'referral'});});
+    var box=d.querySelector('.ref-linkbox'),ct=d.querySelector('.ref-copy-t'),tip=d.querySelector('.ref-tip'),sh=d.querySelector('.ref-share');
+    function fallbackCopy(){var t=document.createElement('textarea');t.value=link;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);}
+    box.addEventListener('click',function(){
+      var done=function(){box.classList.add('copied');ct.textContent='Copied!';tip.textContent='Link copied!';setTimeout(function(){box.classList.remove('copied');ct.textContent='Copy';tip.textContent='Click to copy';},2000);};
+      try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(link).then(done,function(){fallbackCopy();done();});}else{fallbackCopy();done();}}catch(e){fallbackCopy();done();}
+      if(window.gtag)gtag('event','share',{method:'copy',content_type:'referral'});
+    });
     if(sh)sh.addEventListener('click',function(){navigator.share({title:'Vorare waitlist',text:msg.replace(link,''),url:link}).then(function(){if(window.gtag)gtag('event','share',{method:'native',content_type:'referral'});}).catch(function(){});});
     d.querySelector('.ref-sms').addEventListener('click',function(){if(window.gtag)gtag('event','share',{method:'sms',content_type:'referral'});});
     return d;
@@ -550,8 +569,13 @@ footer{padding-bottom:80px}
         .then(function(r){return r.json().catch(function(){return {success:r.ok};});})
         .then(function(d){
           if(d&&d.success){
-            f.style.display='none';say("You're on the list! Check your inbox for a welcome email.");
-            var card=shareCard(code);(m||f).insertAdjacentElement('afterend',card);store('vorare_code',code);
+            var addr=em.value.trim();
+            f.style.display='none';say("You're on the list!");
+            var chk=document.createElement('p');chk.className='wl-check';
+            chk.innerHTML='We sent your welcome email to <b></b>. Not seeing it in a few minutes? Check your Spam, Junk or Promotions folder. Typo in your email? <button type="button" class="wl-fix">Fix it</button>';
+            chk.querySelector('b').textContent=addr;
+            var card=shareCard(code);(m||f).insertAdjacentElement('afterend',chk);chk.insertAdjacentElement('afterend',card);store('vorare_code',code);
+            chk.querySelector('.wl-fix').addEventListener('click',function(){chk.remove();card.remove();say('');f.style.display='';b.disabled=false;em.focus();em.select();if(window.gtag)gtag('event','email_fix',{location:f.getAttribute('data-loc')||''});});
             if(window.gtag)gtag('event','generate_lead',{method:'waitlist',location:f.getAttribute('data-loc')||''});
           } else {b.disabled=false;say('Something went wrong. Please try again.');}
         })
